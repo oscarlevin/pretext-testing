@@ -97,6 +97,7 @@ along with PreTeXt.  If not, see <http://www.gnu.org/licenses/>.
     <!--     favicon/favicon-16x16.png   -->
     <!-- in external images directory    -->
     <html favicon="simple" embed-button="yes">
+        <resources host="cdn"/>
         <!-- A picture or logo for the upper-left corner of each page.    -->
         <!-- An image of a cover for a physical version is a good choice: -->
         <!-- 16th Century Art Book Cover, 176x240 pixels, Public Domain,  -->
@@ -174,7 +175,7 @@ along with PreTeXt.  If not, see <http://www.gnu.org/licenses/>.
         <!-- suggest how the text can be changed/specified.)                      -->
         <feedback href="http://example.com/not-implemented.html"><!-- My Button Text --></feedback>
         <!-- A "portable" build is meant to be a single file that is transportable -->
-        <!-- <platform portable="yes"/> -->
+        <!--<platform portable="yes"/>-->
         <!-- Banner options, these default to "yes" but can be set to -->
         <!-- "no" toremove the indicated element from the top banner  -->
         <banner byline="yes" subtitle="yes"/>

@@ -1,6 +1,6 @@
 %********************************************%
 %*       Generated from PreTeXt source      *%
-%*       on 2026-08-26T18:16:44-06:00       *%
+%*       on 2026-08-27T15:58:50-06:00       *%
 %*   A recent stable commit (2022-07-01):   *%
 %* 6c761d3dba23af92cba35001c852aac04ae99a5f *%
 %*                                          *%
@@ -948,31 +948,17 @@ colback=white, colbacktitle=white, coltitle=black, opacityfill=0.0} }
 %% Experimentally this seems just barely sufficient for a bold "888."
 %% Division exercises, not in exercise group
 \tcbset{ divisionexercisestyle/.style={bwminimalstyle, runintitlestyle, exercisespacingstyle, left=5ex, breakable, before upper app={\ptxsetparstyle} } }
-\newtcolorbox{divisionexercise}[4]{divisionexercisestyle, before title={\hspace*{-5ex}\makebox[5ex][l]{#1.}}, title={\notblank{#2}{#2}{}}, after title={\notblank{#2}{\space}{}}, phantom={\hypertarget{#4}{}}, after={\notblank{#3}{\ptxworkspace{#3}}{\par}}}
+\newtcolorbox{divisionexercise}[4]{divisionexercisestyle, before title={\hspace*{-5ex}\makebox[5ex][l]{#1.}}, title={\notblank{#2}{#2}{}}, after title={\notblank{#2}{\space}{}}, phantom={\hypertarget{#4}{}}, after={\notblank{#3}{\par\rule{\ptxworkspacestrutwidth}{#3}\par\vfill}{\par}}}
 %% Division exercises, in exercise group, no columns
 \tcbset{ divisionexerciseegstyle/.style={bwminimalstyle, runintitlestyle, exercisespacingstyle, left=5ex, left skip=\ptxegindent, breakable, before upper app={\ptxsetparstyle} } }
-\newtcolorbox{divisionexerciseeg}[4]{divisionexerciseegstyle, before title={\hspace*{-5ex}\makebox[5ex][l]{#1.}}, title={\notblank{#2}{#2}{}}, after title={\notblank{#2}{\space}{}}, phantom={\hypertarget{#4}{}}, after={\notblank{#3}{\ptxworkspace{#3}}{\par}}}
+\newtcolorbox{divisionexerciseeg}[4]{divisionexerciseegstyle, before title={\hspace*{-5ex}\makebox[5ex][l]{#1.}}, title={\notblank{#2}{#2}{}}, after title={\notblank{#2}{\space}{}}, phantom={\hypertarget{#4}{}}, after={\notblank{#3}{\par\rule{\ptxworkspacestrutwidth}{#3}\par\vfill}{\par}}}
 %% Division exercises, in exercise group with columns
 \tcbset{ divisionexerciseegcolstyle/.style={bwminimalstyle, runintitlestyle, exercisespacingstyle, left=5ex, halign=flush left, unbreakable, before upper app={\ptxsetparstyle} } }
-\newtcolorbox{divisionexerciseegcol}[4]{divisionexerciseegcolstyle, before title={\hspace*{-5ex}\makebox[5ex][l]{#1.}}, title={\notblank{#2}{#2}{}}, after title={\notblank{#2}{\space}{}}, phantom={\hypertarget{#4}{}}, after upper={\notblank{#3}{\ptxworkspace{#3}}{\par}}}
+\newtcolorbox{divisionexerciseegcol}[4]{divisionexerciseegcolstyle, before title={\hspace*{-5ex}\makebox[5ex][l]{#1.}}, title={\notblank{#2}{#2}{}}, after title={\notblank{#2}{\space}{}}, phantom={\hypertarget{#4}{}}, after upper={\notblank{#3}{\par\rule{\ptxworkspacestrutwidth}{#3}\par\vfill}{\par}}}
 %% Worksheets and handouts children may have workspaces
 \newlength{\ptxworkspacestrutwidth}
-%% @workspace marker is invisible
+%% @workspace strut is invisible
 \setlength{\ptxworkspacestrutwidth}{0pt}
-%% Blank writing space authored with @workspace
-\makeatletter
-\newdimen\ptxwsdim
-%% How much of the authored height may be squeezed away; 0 = never
-\def\ptxwsshrinkfactor{0}
-\newcommand{\ptxworkspacemark}[1]{}
-\newcommand{\ptxworkspace}[1]{%
-\par\nobreak
-\ptxwsdim=#1\relax
-\ptxworkspacemark{\ptxwsdim}%
-\nobreak\vskip \ptxwsdim minus \ptxwsshrinkfactor\ptxwsdim
-\nobreak\vskip 0pt plus \strip@pt\ptxwsdim fil\relax
-\par}
-\makeatother
 %% Equation Numbering
 %% Controlled by  numbering.equations.level  processing parameter
 %% No adjustment here implies document-wide numbering
@@ -1582,7 +1568,7 @@ Anytown, USA\\
 \href{mailto:asauthor@example.edu}{\nolinkurl{asauthor@example.edu}}\\
 Statement about support received by the second author.
 }
-\date{August 26, 2026}
+\date{August 27, 2026}
 \begin{document}
 %% bottom alignment is explicit, since it normally depends on oneside, twoside
 \raggedbottom
@@ -1611,7 +1597,7 @@ We consider definite integrals of functions \(f(x)\).  For example,%
 \end{equation*}
 This is also a demonstration of the capabilities of \href{https://pretextbook.org}{PreTeXt}.\label{section-introduction-2-4}%
 \par
-Generated: August 26, 2026, 18:16:50 (-06:00)%
+Generated: August 27, 2026, 15:58:55 (-06:00)%
 \end{sectionptx}
 %
 %
@@ -13533,8 +13519,6 @@ If you make PDF output you will notice an increased amount of control over layou
 \typeout{************************************************}
 %
 \newgeometry{left=0.75in, right=0.75in, top=0.75in, bottom=0.75in}
-\def\ptxwsshrinkfactor{0.1}
-\raggedbottom
 \begin{worksheet-subsection}{Worksheet}{A Geometric Prelude (without authored pages)}{}{A Geometric Prelude (without authored pages)}{}{}{worksheet-geometric-prelude}
 \begin{objectives}{Objectives}{objectives}
 %
@@ -13634,7 +13618,7 @@ What is the value of \(\vec{A} + \vec{B} + \vec{C}\)?%
 \begin{sbspanel}{0.3}%
 \begin{divisionexercise}{2}{}{4.5in}{exercise-vector-addition}%
 Show that \(\vec{M}_{1} + \vec{M}_{2} + \vec{M}_{3} = 0\).%
-\par\penalty9999\smallskip%
+\par\smallskip%
 \noindent\textbf{\blocktitlefont Hint}.\hypertarget{exercise-vector-addition-2}{}\quad{}Use \hyperlink{ex-cyclic}{Worksheet Exercise~{\xreffont 37.1.1}}.%
 \end{divisionexercise}%
 \end{sbspanel}%
@@ -13656,8 +13640,6 @@ It's possible to do interesting things with vector arithmetic in a coordinate-fr
 \end{conclusion}%
 \end{worksheet-subsection}
 \restoregeometry
-\def\ptxwsshrinkfactor{0}
-\raggedbottom
 %
 %
 \typeout{************************************************}
@@ -13665,8 +13647,6 @@ It's possible to do interesting things with vector arithmetic in a coordinate-fr
 \typeout{************************************************}
 %
 \newgeometry{left=0.75in, right=0.75in, top=0.75in, bottom=0.75in}
-\def\ptxwsshrinkfactor{0.1}
-\raggedbottom
 \begin{worksheet-subsection}{Worksheet}{A Geometric Prelude (with authored pages)}{}{A Geometric Prelude (with authored pages)}{}{}{worksheet-geometric-prelude-pages}
 \begin{objectives}{Objectives}{objectives-pages}
 %
@@ -13767,7 +13747,7 @@ What is the value of \(\vec{A} + \vec{B} + \vec{C}\)?%
 \begin{sbspanel}{0.3}%
 \begin{divisionexercise}{2}{}{4.5in}{exercise-vector-addition-pages}%
 Show that \(\vec{M}_{1} + \vec{M}_{2} + \vec{M}_{3} = 0\).%
-\par\penalty9999\smallskip%
+\par\smallskip%
 \noindent\textbf{\blocktitlefont Hint}.\hypertarget{exercise-vector-addition-pages-2}{}\quad{}Use \hyperlink{ex-cyclic}{Worksheet Exercise~{\xreffont 37.1.1}}.%
 \end{divisionexercise}%
 \end{sbspanel}%
@@ -13789,8 +13769,6 @@ It's possible to do interesting things with vector arithmetic in a coordinate-fr
 \end{conclusion}%
 \end{worksheet-subsection}
 \restoregeometry
-\def\ptxwsshrinkfactor{0}
-\raggedbottom
 %
 %
 \typeout{************************************************}
@@ -13798,7 +13776,6 @@ It's possible to do interesting things with vector arithmetic in a coordinate-fr
 \typeout{************************************************}
 %
 \newgeometry{left=0.75in, right=0.75in, top=3cm, bottom=1.2in}
-\raggedbottom
 \begin{worksheet-subsection}{Worksheet}{Networks Worksheet (no authored pages)}{}{Networks Worksheet (no authored pages)}{}{}{worksheet-networks}
 \begin{introduction}{Basic laws for electrical circuits.}%
 This two-page worksheet was generously donated to the sample article by Virgil Pierce at a CuratedCourses workshop in August~2018.  It has default (skinny) left and right margins, but we have specified longer top and bottom margins, with the top being the larger of the two.%
@@ -13938,7 +13915,6 @@ Use a variable for each segment inside of the network and set up a system of lin
 \end{divisionexercise}%
 \end{worksheet-subsection}
 \restoregeometry
-\raggedbottom
 %
 %
 \typeout{************************************************}
@@ -13946,7 +13922,6 @@ Use a variable for each segment inside of the network and set up a system of lin
 \typeout{************************************************}
 %
 \newgeometry{left=0.75in, right=0.75in, top=3cm, bottom=1.2in}
-\raggedbottom
 \begin{worksheet-subsection}{Worksheet}{Networks Worksheet (with authored pages)}{}{Networks Worksheet (with authored pages)}{}{}{worksheet-networks-pages}
 \begin{introduction}{Basic laws for electrical circuits.}%
 This two-page worksheet was generously donated to the sample article by Virgil Pierce at a CuratedCourses workshop in August~2018.  It has default (skinny) left and right margins, but we have specified longer top and bottom margins, with the top being the larger of the two.%
@@ -14088,7 +14063,6 @@ Use a variable for each segment inside of the network and set up a system of lin
 \end{divisionexercise}%
 \end{worksheet-subsection}
 \restoregeometry
-\raggedbottom
 %
 %
 \typeout{************************************************}
@@ -14096,8 +14070,6 @@ Use a variable for each segment inside of the network and set up a system of lin
 \typeout{************************************************}
 %
 \newgeometry{left=1cm, right=1cm, top=1cm, bottom=1cm}
-\def\ptxwsshrinkfactor{0.1}
-\raggedbottom
 \begin{worksheet-subsection}{Worksheet}{Worksheet}{}{Worksheet}{}{}{worksheet-testing}
 \begin{introduction}{}%
 This is a mock one-page worksheet for testing purposes. We have specified an overall margin just slightly less than the default.%
@@ -14111,11 +14083,11 @@ Praesent rutrum scelerisque felis sit amet adipiscing. Phasellus in mollis velit
 \begin{sbspanel}{0.45}%
 \begin{divisionexercise}{2}{}{1in}{worksheet-testing-2-2}%
 Integer sagittis dictum turpis vel aliquet. Fusce ut suscipit dolor, nec tristique nisl. Aenean luctus, leo et ornare fermentum, nibh dui vulputate leo, nec tincidunt augue ipsum sed odio. Nunc non erat sollicitudin, iaculis eros consequat, dapibus eros.%
-\par\penalty9999\smallskip%
+\par\smallskip%
 \noindent\textbf{\blocktitlefont Hint}.\hypertarget{worksheet-testing-2-2-2}{}\quad{}This is a hint.  You can hide it in the print preview before printing.%
-\par\penalty9999\smallskip%
+\par\smallskip%
 \noindent\textbf{\blocktitlefont Answer}.\hypertarget{worksheet-testing-2-2-3}{}\quad{}Here is an answer.  Also hidable.%
-\par\penalty9999\smallskip%
+\par\smallskip%
 \noindent\textbf{\blocktitlefont Solution}.\hypertarget{worksheet-testing-2-2-4}{}\quad{}This is a rather long solution.  When you hide or show it in the print preview, the workspace should be adjusted (the page will reload).%
 \par
 Integer sagittis dictum turpis vel aliquet. Fusce ut suscipit dolor, nec tristique nisl. Aenean luctus, leo et ornare fermentum, nibh dui vulputate leo, nec tincidunt augue ipsum sed odio. Nunc non erat sollicitudin, iaculis eros consequat, dapibus eros.%
@@ -14128,7 +14100,7 @@ A two-line paragraph interspersed to check on spacing, breaks and all that.%
 Praesent rutrum scelerisque felis sit amet adipiscing. Phasellus in mollis velit. Nunc malesuada felis sit amet massa cursus, eget elementum neque viverra.%
 \par
 Integer sagittis dictum turpis vel aliquet. Fusce ut suscipit dolor, nec tristique nisl. Aenean luctus, leo et ornare fermentum, nibh dui vulputate leo, nec tincidunt augue ipsum sed odio. Nunc non erat sollicitudin, iaculis eros consequat, dapibus eros.%
-\par\penalty9999\smallskip%
+\par\smallskip%
 \noindent\textbf{\blocktitlefont Solution}.\hypertarget{worksheet-testing-4-3}{}\quad{}This is a sample solution for a full-width exercise.  Integer sagittis dictum turpis vel aliquet. Fusce ut suscipit dolor, nec tristique nisl. Aenean luctus, leo et ornare fermentum, nibh dui vulputate leo, nec tincidunt augue ipsum sed odio. Nunc non erat sollicitudin, iaculis eros consequat, dapibus eros.%
 \end{divisionexercise}%
 Another two-line paragraph interspersed to check on spacing, breaks and all that.%
@@ -14151,7 +14123,7 @@ Praesent rutrum scelerisque felis sit amet adipiscing. Phasellus in mollis velit
 \end{sidebyside}%
 \begin{activity}{Activity}{A Mock Activity.}{worksheet-testing-7}%
 The problem, as we see it.%
-\par\penalty9999\smallskip%
+\par\smallskip%
 \noindent\textbf{\blocktitlefont Hint}.\hypertarget{worksheet-testing-7-3}{}\quad{}A worksheet could have hints, no?  But no spacing. Note row below has widths set to balance the heights.%
 \end{activity}%
 \begin{sidebyside}{3}{0}{0}{0.05}%
@@ -14173,8 +14145,6 @@ Praesent rutrum scelerisque felis sit amet adipiscing. Phasellus in mollis velit
 \end{sidebyside}%
 \end{worksheet-subsection}
 \restoregeometry
-\def\ptxwsshrinkfactor{0}
-\raggedbottom
 %
 %
 \typeout{************************************************}
@@ -14182,7 +14152,6 @@ Praesent rutrum scelerisque felis sit amet adipiscing. Phasellus in mollis velit
 \typeout{************************************************}
 %
 \newgeometry{left=0.75in, right=0.75in, top=0.75in, bottom=0.75in}
-\raggedbottom
 \begin{worksheet-subsection}{Worksheet}{Dot products and projection}{}{Dot products and projection}{}{}{worksheet-dot-products}
 \begin{savenotes}%
 \begin{sidebyside}{2}{0}{0}{0.1}%
@@ -14191,15 +14160,15 @@ Praesent rutrum scelerisque felis sit amet adipiscing. Phasellus in mollis velit
 Let \({\vec v}_1 = (-4,1)\), \({\vec v}_2 = (2,2)\), \({\vec v}_3 = (1,2,3)\), \({\vec v}_4 = (-2,1,0)\). Find the values of the following expressions:%
 \begin{enumerate}[font=\bfseries,label=(\alph*),ref=\alph*]%
 \item{}\({\vec v}_1 \cdot {\vec v}_2 = \fillinmath{XXX}\)%
-\ptxworkspace{1in}%
+\par\rule{\ptxworkspacestrutwidth}{1in}%
 \item{}\({\vec v}_3 \cdot {\vec v}_4 = \fillinmath{XXX}\)%
-\ptxworkspace{1.0in}%
+\par\rule{\ptxworkspacestrutwidth}{1.0in}%
 \item{}\(\lVert{\vec v}_1\rVert = \fillinmath{XXX}\)%
-\ptxworkspace{1in}%
+\par\rule{\ptxworkspacestrutwidth}{1in}%
 \item{}\(\lVert{\vec v}_4\rVert = \fillinmath{XXX}\)%
-\ptxworkspace{1in}%
+\par\rule{\ptxworkspacestrutwidth}{1in}%
 \item{}Are any of these vectors perpendicular to each other? \ptxfillintext{10}%
-\ptxworkspace{1in}%
+\par\rule{\ptxworkspacestrutwidth}{1in}%
 \end{enumerate}%
 \end{divisionexercise}%
 \end{sbspanel}%
@@ -14227,15 +14196,15 @@ m \begin{bmatrix}2 \\ 5\end{bmatrix} = \begin{bmatrix}3 \\ 7\end{bmatrix}\text{.
 %
 \begin{enumerate}[font=\bfseries,label=(\alph*),ref=\alph*]%
 \item{}Check that there is no solution \(m\) that makes the equation true.%
-\ptxworkspace{1.25in}%
+\par\rule{\ptxworkspacestrutwidth}{1.25in}%
 \item{}Use projection to find the best approximation \(\hat m\).%
-\ptxworkspace{1.25in}%
+\par\rule{\ptxworkspacestrutwidth}{1.25in}%
 \item{}Compute \(\hat m \begin{bmatrix}2 \\ 5\end{bmatrix} \).%
-\ptxworkspace{1.25in}%
+\par\rule{\ptxworkspacestrutwidth}{1.25in}%
 \item{}Compute the residual vector.%
-\ptxworkspace{1.25in}%
+\par\rule{\ptxworkspacestrutwidth}{1.25in}%
 \item{}Compute the length of the residual vector and explain what it means.%
-\ptxworkspace{1.25in}%
+\par\rule{\ptxworkspacestrutwidth}{1.25in}%
 \end{enumerate}%
 \end{divisionexercise}%
 \end{sbspanel}%
@@ -14250,11 +14219,11 @@ Consider the system of equations%
 %
 \begin{enumerate}[font=\bfseries,label=(\alph*),ref=\alph*]%
 \item{}Write the system in vector form.\footnote{Another footnote\label{worksheet-dot-products-3-2-2-1-1}}%
-\ptxworkspace{2in}%
+\par\rule{\ptxworkspacestrutwidth}{2in}%
 \item{}Find the best estimate, \(\hat t\), of \(t\) using projection.%
-\ptxworkspace{3.9in}%
+\par\rule{\ptxworkspacestrutwidth}{3.9in}%
 \item{}Compute the length of the residual vector.%
-\ptxworkspace{2in}%
+\par\rule{\ptxworkspacestrutwidth}{2in}%
 \end{enumerate}%
 \end{divisionexercise}%
 \end{savenotes}%
@@ -14263,7 +14232,6 @@ Consider the system of equations%
 \end{savenotes}%
 \end{worksheet-subsection}
 \restoregeometry
-\raggedbottom
 %
 %
 \typeout{************************************************}
@@ -14271,19 +14239,17 @@ Consider the system of equations%
 \typeout{************************************************}
 %
 \newgeometry{left=0.75in, right=0.75in, top=0.75in, bottom=0.75in}
-\raggedbottom
 \begin{worksheet-subsection}{Worksheet}{Worksheet}{}{Worksheet}{}{}{worksheet-activity-no-task}
 \begin{activity}{Activity}{}{worksheet-activity-no-task-1}%
 Just a simple activity here.%
-\ptxworkspace{1in}%
+\par\rule{\ptxworkspacestrutwidth}{1in}%
 \end{activity}%
 \begin{activity}{Activity}{}{worksheet-activity-no-task-2}%
 Here is a second activity.%
-\ptxworkspace{1in}%
+\par\rule{\ptxworkspacestrutwidth}{1in}%
 \end{activity}%
 \end{worksheet-subsection}
 \restoregeometry
-\raggedbottom
 %
 %
 \typeout{************************************************}
@@ -14291,27 +14257,23 @@ Here is a second activity.%
 \typeout{************************************************}
 %
 \newgeometry{left=0.75in, right=0.75in, top=0.75in, bottom=0.75in}
-\def\ptxwsshrinkfactor{0.1}
-\raggedbottom
 \begin{worksheet-subsection}{Worksheet}{Worksheet}{}{Worksheet}{}{}{worksheet-activity-with-task}
 \begin{activity}{Activity}{}{worksheet-activity-with-task-1}%
 This is going to be an activity with tasks.%
 \begin{enumerate}[font=\bfseries,label=(\alph*),ref=\alph*]%
 \item{}Here is the first task.%
-\par\penalty9999\smallskip%
+\par\smallskip%
 \noindent\textbf{\blocktitlefont Solution}.\hypertarget{worksheet-activity-with-task-1-2-2}{}\quad{}Here is a solution for the first task.  It should get indented the same amount as the task.%
-\ptxworkspace{0.75in}%
+\par\rule{\ptxworkspacestrutwidth}{0.75in}%
 \item{}Here is the second task.%
-\ptxworkspace{0.25in}%
+\par\rule{\ptxworkspacestrutwidth}{0.25in}%
 \item{}Here is the third task.%
-\ptxworkspace{1.75in}%
+\par\rule{\ptxworkspacestrutwidth}{1.75in}%
 \end{enumerate}%
 This is a conclusion that comes after the last task.%
 \end{activity}%
 \end{worksheet-subsection}
 \restoregeometry
-\def\ptxwsshrinkfactor{0}
-\raggedbottom
 %
 %
 \typeout{************************************************}
@@ -14319,7 +14281,6 @@ This is a conclusion that comes after the last task.%
 \typeout{************************************************}
 %
 \newgeometry{left=1cm, right=1cm, top=1cm, bottom=1cm}
-\raggedbottom
 \begin{worksheet-subsection}{Worksheet}{Worksheet}{}{Worksheet}{}{}{worksheet-workspace}
 \begin{introduction}{}%
 This is a mock worksheet for testing the use of \ptxmono{@workspace} on an \ptxmono{<exercise>} in a worksheet.%
@@ -14388,7 +14349,6 @@ Jackfruit%
 \end{divisionexercise}%
 \end{worksheet-subsection}
 \restoregeometry
-\raggedbottom
 %
 %
 \typeout{************************************************}
@@ -14396,7 +14356,6 @@ Jackfruit%
 \typeout{************************************************}
 %
 \newgeometry{left=0.75in, right=0.75in, top=0.75in, bottom=0.75in}
-\raggedbottom
 \begin{worksheet-subsection}{Worksheet}{Worksheet with an exercise with tasks and subtasks}{}{Worksheet with an exercise with tasks and subtasks}{}{}{section-worksheets-12}
 \begin{introduction}{}%
 Page breaking between tasks in a single exercise can be tricky.  This is a test for that.%
@@ -14407,17 +14366,17 @@ Here are multiple tasks with just enough workspace to cause a page break after t
 \item{}This task has two short subtasks that should be indented under it.%
 \begin{enumerate}[font=\bfseries,label=(\roman*),ref=\theenumi.\roman*]%
 \item{}The first subtask.%
-\ptxworkspace{.5in}%
+\par\rule{\ptxworkspacestrutwidth}{.5in}%
 \item{}The second subtask.%
-\ptxworkspace{.5in}%
+\par\rule{\ptxworkspacestrutwidth}{.5in}%
 \end{enumerate}%
 Conclusion for the first task.%
 \item{}The second task.%
-\ptxworkspace{1.5in}%
+\par\rule{\ptxworkspacestrutwidth}{1.5in}%
 \item{}The third task.%
-\ptxworkspace{1.5in}%
+\par\rule{\ptxworkspacestrutwidth}{1.5in}%
 \item{}The fourth task.%
-\ptxworkspace{2in}%
+\par\rule{\ptxworkspacestrutwidth}{2in}%
 \end{enumerate}%
 Conclusion for the entire exercise.%
 \end{divisionexercise}%
@@ -14426,7 +14385,6 @@ An exercise without any tasks but some workspace.%
 \end{divisionexercise}%
 \end{worksheet-subsection}
 \restoregeometry
-\raggedbottom
 %
 %
 \typeout{************************************************}
@@ -14434,7 +14392,6 @@ An exercise without any tasks but some workspace.%
 \typeout{************************************************}
 %
 \newgeometry{left=0.75in, right=0.75in, top=0.75in, bottom=0.75in}
-\raggedbottom
 \begin{worksheet-subsection}{Worksheet}{Worksheet with \ptxmono{<paragraphs>}}{}{Worksheet with \ptxmono{<paragraphs>}}{}{}{section-worksheets-13}
 \begin{introduction}{}%
 This is a test of the \ptxmono{<paragraphs>} element within a worksheet.  It should be able to contain exercises that have workspace, and we should be able to insert page breaks even inside of paragraphs.%
@@ -14452,11 +14409,11 @@ This is a second exercise.  It should have a larger workspace and be on the seco
 This is a third exercise with some tasks.  The workspace should be such that there will be a page break between tasks.%
 \begin{enumerate}[font=\bfseries,label=(\alph*),ref=\alph*]%
 \item{}Do the first thing.%
-\ptxworkspace{1in}%
+\par\rule{\ptxworkspacestrutwidth}{1in}%
 \item{}Do the second thing.%
-\ptxworkspace{2in}%
+\par\rule{\ptxworkspacestrutwidth}{2in}%
 \item{}Do the third thing.%
-\ptxworkspace{2in}%
+\par\rule{\ptxworkspacestrutwidth}{2in}%
 \end{enumerate}%
 \end{inlineexercise}%
 \end{paragraphs}%
@@ -14480,7 +14437,6 @@ This is a third exercise in the third paragraphs division.  It should have a lar
 \end{paragraphs}%
 \end{worksheet-subsection}
 \restoregeometry
-\raggedbottom
 \end{sectionptx}
 %
 %
@@ -14501,7 +14457,6 @@ Unlike worksheets, handouts do not have a special class of exercises or activiti
 \typeout{************************************************}
 %
 \newgeometry{left=0.75in, right=0.75in, top=0.75in, bottom=0.75in}
-\raggedbottom
 \begin{handout-subsection}{Handout}{Derivative Rules}{}{Derivative Rules}{}{}{handout-derivative-rules}
 \begin{paragraphs}{Rules for specific types of functions.}{handout-derivative-rules-2-1}%
 %
@@ -14557,7 +14512,6 @@ Unlike worksheets, handouts do not have a special class of exercises or activiti
 \end{paragraphs}%
 \end{handout-subsection}
 \restoregeometry
-\raggedbottom
 %
 %
 \typeout{************************************************}
@@ -14565,49 +14519,47 @@ Unlike worksheets, handouts do not have a special class of exercises or activiti
 \typeout{************************************************}
 %
 \newgeometry{left=0.75in, right=0.75in, top=0.75in, bottom=0.75in}
-\raggedbottom
 \begin{handout-subsection}{Handout}{Guided Notes: Derivatives of sums}{}{Guided Notes: Derivatives of sums}{}{}{section-handouts-4}
 Today we will explore how to take the derivative of the sum of two functions.  For example, if%
 \begin{equation*}
 f(x) = x^2 + 3x\text{,}
 \end{equation*}
 what is \(f'(x)\)?  What two functions is this the sum of?  What are the derivatives of each of those functions?%
-\ptxworkspace{1in}%
+\par\rule{\ptxworkspacestrutwidth}{1in}%
 \par
 To be sure of the derivative of the sum, we should use the definition of the derivative.%
 \begin{definition}{Definition}{Definition of the Derivative.}{section-handouts-4-2-3}%
 The derivative of a function \(f(x)\) at any point \(x\) is defined as...%
-\ptxworkspace{.75in}%
+\par\rule{\ptxworkspacestrutwidth}{.75in}%
 \end{definition}
 Now let's apply this definition to the function \(f(x) = x^2 + 3x\). We have:%
-\ptxworkspace{2in}%
+\par\rule{\ptxworkspacestrutwidth}{2in}%
 \par
 What should the general rule be?%
-\ptxworkspace{0.25in}%
+\par\rule{\ptxworkspacestrutwidth}{0.25in}%
 \clearpage
 \begin{theorem}{Theorem}{}{}{section-handouts-4-3-1}%
 For any two differentiable functions \(f(x)\) and \(g(x)\), the derivative of their sum \(h(x) = f(x) + g(x)\) is given by:%
-\ptxworkspace{0.5in}%
+\par\rule{\ptxworkspacestrutwidth}{0.5in}%
 \end{theorem}
 \begin{proof}{Proof}{}{section-handouts-4-3-1-2}
 Let \(f(x)\) and \(g(x)\) be differentiable functions and let \(h(x) = f(x) + g(x)\).  Then by the limit definition of the derivative,%
-\ptxworkspace{3in}%
+\par\rule{\ptxworkspacestrutwidth}{3in}%
 \end{proof}
 \begin{example}{Example}{}{section-handouts-4-3-2}%
 Find the derivative of \(f(x) = x^5 + e^x\).%
-\ptxworkspace{1in}%
+\par\rule{\ptxworkspacestrutwidth}{1in}%
 \end{example}
 \begin{example}{Example}{}{section-handouts-4-3-3}%
 Find the derivative of \(f(x) = \sqrt{x} + x^3 + 7x\).%
-\ptxworkspace{1in}%
+\par\rule{\ptxworkspacestrutwidth}{1in}%
 \end{example}
 \begin{example}{Example}{}{section-handouts-4-3-4}%
 Find the derivative of \(f(x) = 5x^4\).%
-\ptxworkspace{1in}%
+\par\rule{\ptxworkspacestrutwidth}{1in}%
 \end{example}
 \end{handout-subsection}
 \restoregeometry
-\raggedbottom
 %
 %
 \typeout{************************************************}
@@ -14615,7 +14567,6 @@ Find the derivative of \(f(x) = 5x^4\).%
 \typeout{************************************************}
 %
 \newgeometry{left=0.75in, right=0.75in, top=0.75in, bottom=0.75in}
-\raggedbottom
 \begin{handout-subsection}{Handout}{A handout with a long list}{}{A handout with a long list}{}{}{section-handouts-5}
 It is common for a handout, especially a set of lecture notes, to consist of a long list of bullets, possibly more than would fit on a page.  This handout should test that such a handout can have its items split between pages even if they belong to the same paragraph.%
 \begin{itemize}[label=\ptxlistdisc]
@@ -14637,7 +14588,6 @@ Maybe we have a second paragraph in the same list item.  This is really just to 
 And that's the end of the list.  Did this go onto a second page?%
 \end{handout-subsection}
 \restoregeometry
-\raggedbottom
 \end{sectionptx}
 %
 %
@@ -14650,33 +14600,27 @@ A project-like element outside of any worksheet or handout may still carry \ptxm
 \par
 The third project below has no \ptxmono{workspace} anywhere, so it gets no icon.%
 \newgeometry{left=0.75in, right=0.75in, top=0.75in, bottom=0.75in}
-\def\ptxwsshrinkfactor{0.1}
-\raggedbottom
 \begin{project}{Project}{A Project With Workspace On Its Tasks.}{project-printout-tasks}%
 Show all of your reasoning in the space provided.%
 \begin{enumerate}[font=\bfseries,label=(\alph*),ref=\alph*]%
 \item\label{project-printout-task-first}Find the derivative of \(f(x) = x^2\).%
-\par\penalty9999\smallskip%
+\par\smallskip%
 \noindent\textbf{\blocktitlefont Hint}.\hypertarget{project-printout-task-first-2}{}\quad{}Use the power rule.%
-\par\penalty9999\smallskip%
+\par\smallskip%
 \noindent\textbf{\blocktitlefont Solution}.\hypertarget{project-printout-task-first-3}{}\quad{}We have \(f'(x) = 2x\).%
-\ptxworkspace{2in}%
+\par\rule{\ptxworkspacestrutwidth}{2in}%
 \item\label{project-printout-task-second}Now find the derivative of \(g(x) = x^3\), and explain the pattern you see.%
-\ptxworkspace{3in}%
+\par\rule{\ptxworkspacestrutwidth}{3in}%
 \end{enumerate}%
 Compare your two answers with a neighbor.%
 \end{project}%
 \restoregeometry
-\def\ptxwsshrinkfactor{0}
-\raggedbottom
 \newgeometry{left=0.75in, right=0.75in, top=0.75in, bottom=0.75in}
-\raggedbottom
 \begin{project}{Project}{A Project With Workspace On Itself.}{project-printout-simple}%
 Explain, in a paragraph, why the workspace requested here is not visible on screen, but does appear in the print preview.%
-\ptxworkspace{4in}%
+\par\rule{\ptxworkspacestrutwidth}{4in}%
 \end{project}%
 \restoregeometry
-\raggedbottom
 \begin{project}{Project}{A Project With No Workspace.}{project-printout-none}%
 This project should not have a print preview icon.%
 \end{project}%
@@ -14750,20 +14694,16 @@ This is a project's statement.%
 \typeout{************************************************}
 %
 \newgeometry{left=0.75in, right=0.75in, top=0.75in, bottom=0.75in}
-\def\ptxwsshrinkfactor{0.1}
-\raggedbottom
 \begin{worksheet-subsection}{Worksheet}{Worksheet with only exercise}{}{Worksheet with only exercise}{}{}{section-worksheet-solutions-testing-6}
 \begin{divisionexercise}{1}{}{}{section-worksheet-solutions-testing-6-2}%
 This is an exercise's statement.%
-\par\penalty9999\smallskip%
+\par\smallskip%
 \noindent\textbf{\blocktitlefont Answer}.\hypertarget{section-worksheet-solutions-testing-6-2-2}{}\quad{}This is an exercise's answer.%
-\par\penalty9999\smallskip%
+\par\smallskip%
 \noindent\textbf{\blocktitlefont Solution}.\hypertarget{section-worksheet-solutions-testing-6-2-3}{}\quad{}This is the exercise's solution.%
 \end{divisionexercise}%
 \end{worksheet-subsection}
 \restoregeometry
-\def\ptxwsshrinkfactor{0}
-\raggedbottom
 %
 %
 \typeout{************************************************}
@@ -14771,20 +14711,16 @@ This is an exercise's statement.%
 \typeout{************************************************}
 %
 \newgeometry{left=0.75in, right=0.75in, top=0.75in, bottom=0.75in}
-\def\ptxwsshrinkfactor{0.1}
-\raggedbottom
 \begin{worksheet-subsection}{Worksheet}{Worksheet with only project}{}{Worksheet with only project}{}{}{section-worksheet-solutions-testing-7}
 \begin{project}{Project}{}{section-worksheet-solutions-testing-7-2}%
 This is a project's statement.%
-\par\penalty9999\smallskip%
+\par\smallskip%
 \noindent\textbf{\blocktitlefont Answer}.\hypertarget{section-worksheet-solutions-testing-7-2-2}{}\quad{}This is a project's answer.%
-\par\penalty9999\smallskip%
+\par\smallskip%
 \noindent\textbf{\blocktitlefont Solution}.\hypertarget{section-worksheet-solutions-testing-7-2-3}{}\quad{}This is the project's solution.%
 \end{project}%
 \end{worksheet-subsection}
 \restoregeometry
-\def\ptxwsshrinkfactor{0}
-\raggedbottom
 %
 %
 \typeout{************************************************}
@@ -14792,27 +14728,23 @@ This is a project's statement.%
 \typeout{************************************************}
 %
 \newgeometry{left=0.75in, right=0.75in, top=0.75in, bottom=0.75in}
-\def\ptxwsshrinkfactor{0.1}
-\raggedbottom
 \begin{worksheet-subsection}{Worksheet}{Worksheet with both exercise and project}{}{Worksheet with both exercise and project}{}{}{section-worksheet-solutions-testing-8}
 \begin{divisionexercise}{1}{}{}{section-worksheet-solutions-testing-8-2}%
 This is an exercise's statement.%
-\par\penalty9999\smallskip%
+\par\smallskip%
 \noindent\textbf{\blocktitlefont Answer}.\hypertarget{section-worksheet-solutions-testing-8-2-2}{}\quad{}This is an exercise's answer.%
-\par\penalty9999\smallskip%
+\par\smallskip%
 \noindent\textbf{\blocktitlefont Solution}.\hypertarget{section-worksheet-solutions-testing-8-2-3}{}\quad{}This is the exercise's solution.%
 \end{divisionexercise}%
 \begin{project}{Project}{}{section-worksheet-solutions-testing-8-3}%
 This is a project's statement.%
-\par\penalty9999\smallskip%
+\par\smallskip%
 \noindent\textbf{\blocktitlefont Answer}.\hypertarget{section-worksheet-solutions-testing-8-3-2}{}\quad{}This is a project's answer.%
-\par\penalty9999\smallskip%
+\par\smallskip%
 \noindent\textbf{\blocktitlefont Solution}.\hypertarget{section-worksheet-solutions-testing-8-3-3}{}\quad{}This is the project's solution.%
 \end{project}%
 \end{worksheet-subsection}
 \restoregeometry
-\def\ptxwsshrinkfactor{0}
-\raggedbottom
 %
 %
 \typeout{************************************************}
