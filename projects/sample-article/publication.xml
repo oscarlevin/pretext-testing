@@ -42,14 +42,11 @@ along with PreTeXt.  If not, see <http://www.gnu.org/licenses/>.
         <fillin textstyle="underline" mathstyle="shade"/>
         <qrcode image="misc/ptx-logo-square.png"/>
         <!-- This is the minimum information to locate a     -->
-        <!-- Citation Stylesheet Language (CSL) style file   -->
-        <!-- in the CSL repository.  It is not expected to   -->
-        <!-- have the ".csl" suffix.  Default is "harvard1". -->
-        <!-- Note: "harvard1" might be best first use.       -->
+        <!-- Citation Style Language (CSL) style in the      -->
+        <!-- CSL repository, without the ".csl" suffix.      -->
+        <!-- A journal named in the publication file may     -->
+        <!-- supply a default style.                         -->
         <!-- 2025-08-13: this is experimental and opt-in.    -->
-        <!--  -->
-        <!-- "harvard1" style available in CiteProcPy code?  -->
-        <!-- <citation-stylesheet-language style="harvard1"/> -->
         <!--  -->
         <!-- numeric style, ". " for suffix -->
         <!-- <citation-stylesheet-language style="vancouver-brackets"/> -->
@@ -91,13 +88,18 @@ along with PreTeXt.  If not, see <http://www.gnu.org/licenses/>.
         <footnotes level="1"/>
     </numbering>
 
+    <!-- PDF-Specific Options (the XSL-FO route) -->
+    <!-- "latin-modern" is the default, and matches the fonts of  -->
+    <!-- the LaTeX conversion.  Stated here to advertise the      -->
+    <!-- option;  publication-alegreya.xml  is the same file with -->
+    <!-- the other choice, "alegreya".                            -->
+    <pdf font="latin-modern"/>
+
     <!-- HTML-Specific Options -->
-    <!-- favicon "simple" scheme expects -->
-    <!--     favicon/favicon-32x32.png   -->
-    <!--     favicon/favicon-16x16.png   -->
-    <!-- in external images directory    -->
-    <html favicon="simple" embed-button="yes">
-        <resources host="cdn"/>
+    <!-- favicon "svg" scheme expects -->
+    <!--     favicon/favicon.svg      -->
+    <!-- in external images directory -->
+    <html favicon="svg" embed-button="yes">
         <!-- A picture or logo for the upper-left corner of each page.    -->
         <!-- An image of a cover for a physical version is a good choice: -->
         <!-- 16th Century Art Book Cover, 176x240 pixels, Public Domain,  -->
@@ -125,7 +127,7 @@ along with PreTeXt.  If not, see <http://www.gnu.org/licenses/>.
         </images>
         -->
         <!-- links below images to open full-size, must be elected -->
-        <asymptote links="yes"/>
+        <asymptote links="no"/>
         <!-- Several embedded calculators are available            -->
         <!-- Use "none" to turn this off (or remove the element)   -->
         <calculator model="geogebra-classic"/>
@@ -149,7 +151,7 @@ along with PreTeXt.  If not, see <http://www.gnu.org/licenses/>.
         <!-- <knowl proof="no" example="no" example-solution="no" exercise-inline="no"/> -->
         <!-- Specify the theme for the HTML.                       -->
         <!-- See the guide for options                             -->
-        <css theme="denver"/>
+        <css theme="default-modern"/>
         <!-- <css theme="default-modern" palette="blue-red"/> -->
         <!-- Magic IDs identify HTML pages to analytics services   -->
         <!-- Presence implies relevant Javascript will be added    -->

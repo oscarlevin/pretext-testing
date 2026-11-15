@@ -53,10 +53,10 @@ along with PreTeXt.  If not, see <http://www.gnu.org/licenses/>.
         <math-package latex-name="cancel" mathjax-name="cancel"/>
         <!-- Superior bevelled/slanted fractions in LaTeX output (only) -->
         <math-package latex-name="xfrac" mathjax-name=""/>
-        <!-- 2026-03-04: once we tested the "extpfeil" package but it     -->
-        <!-- is a bad actor in LaTeX files, loading "amssymb" and using   -->
-        <!-- "calc" with a redefined \setlength (or something like that). -->
-        <!-- We tested this device here with an "\xmapsto" macro in math. -->
+        <!-- 2026-03-04: once we tested the "extpfeil" package but it      -->
+        <!-- is a bad actor in LaTeX files, loading "amssymb", and loading -->
+        <!-- "mathtools", which loads "calc" with a redefined \setlength.  -->
+        <!-- We tested this device here with an "\xmapsto" macro in math.  -->
         <!--
         TeX/LaTeX macros can be written in the usual way.
         Whitespace and line breaks are irrelevant here.
@@ -2704,6 +2704,74 @@ along with PreTeXt.  If not, see <http://www.gnu.org/licenses/>.
                 </definition>
             </subsection>
 
+            <subsection xml:id="block-samples-attributed">
+                <title>Attributed Blocks</title>
+
+                <p>A theorem-like, axiom-like, definition-like, or open-problem block can credit a <tag>creator</tag>, and can cite its <tag>origins</tag> with one or more <tag>xref</tag>, typically to bibliography entries.  Whatever combination of title, creator, and origins is present, the heading renders the title first, then the creator and the origins together in parentheses, with commas between them.  The blocks that follow exercise the combinations, and a couple of the cross-references carry a <attr>detail</attr>.</p>
+
+                <theorem xml:id="theorem-attribution-every">
+                    <title>Every Attribution</title>
+                    <creator>Hadamard</creator>
+                    <origins>
+                        <xref ref="biblio-beezer-fcla" detail="Chapter R"/>
+                        <xref ref="biblio-lay-article"/>
+                    </origins>
+                    <statement><p>A title, a creator, and two origins, the first with a locator.</p></statement>
+                </theorem>
+
+                <lemma xml:id="lemma-attribution-origins">
+                    <origins><xref ref="biblio-judson-aata" detail="Theorem 9.4"/></origins>
+                    <statement><p>Origins alone, with a locator on a structured bibliography entry.</p></statement>
+                </lemma>
+
+                <corollary xml:id="corollary-attribution-creator-origins">
+                    <creator>Gauss</creator>
+                    <origins><xref ref="biblio-judson-aata"/></origins>
+                    <statement><p>A creator and one origin, no title.</p></statement>
+                </corollary>
+
+                <proposition xml:id="proposition-attribution-title-origins">
+                    <title>Titled, with Origins</title>
+                    <origins><xref ref="biblio-lay-article"/></origins>
+                    <statement><p>A title and one origin, no creator.</p></statement>
+                </proposition>
+
+                <axiom xml:id="axiom-attribution-origins">
+                    <origins><xref ref="biblio-beezer-fcla"/></origins>
+                    <statement><p>An axiom-like block with origins alone.</p></statement>
+                </axiom>
+
+                <conjecture xml:id="conjecture-attribution-every">
+                    <title>Titled and Credited</title>
+                    <creator>Goldbach</creator>
+                    <origins>
+                        <xref ref="biblio-judson-aata"/>
+                        <xref ref="biblio-lay-article"/>
+                        <xref ref="biblio-beezer-fcla"/>
+                    </origins>
+                    <statement><p>An axiom-like block with a title, a creator, and three origins.</p></statement>
+                </conjecture>
+
+                <definition xml:id="definition-attribution-creator">
+                    <creator>Cantor</creator>
+                    <statement><p>A definition-like block with a creator alone, no title.</p></statement>
+                </definition>
+
+                <definition xml:id="definition-attribution-every">
+                    <title>Titled, Credited, and Cited</title>
+                    <creator>Dedekind</creator>
+                    <origins><xref ref="biblio-lay-article" detail="Section 2"/></origins>
+                    <statement><p>A definition-like block with a title, a creator, and one origin with a locator.</p></statement>
+                </definition>
+
+                <openproblem xml:id="openproblem-attribution-every">
+                    <title>An Open Problem, Attributed</title>
+                    <creator>Hilbert</creator>
+                    <origins><xref ref="biblio-judson-aata" detail="Chapter 23"/></origins>
+                    <statement><p>An open problem with a title, a creator, and one origin with a locator.</p></statement>
+                </openproblem>
+            </subsection>
+
             <subsection xml:id="block-samples-aside-like">
                 <title>Aside-like Blocks</title>
                 <p>Three <tag>aside</tag>s are below.</p>
@@ -2761,6 +2829,59 @@ along with PreTeXt.  If not, see <http://www.gnu.org/licenses/>.
                 </investigation>
             </subsection>
 
+            <subsection xml:id="block-samples-closing-with-blocks" label="block-samples-closing-with-blocks">
+                <title>Blocks Closing with a List or a Display</title>
+                <p>Some blocks end with a mark, such as the filled square that closes a proof.  In print the mark rides the last line of the block's final paragraph, pushed to the right margin.  A paragraph may also hold a list, a code display, or displayed mathematics, and then the mark cannot ride the paragraph's last line without disturbing the layout of the paragraph and of the list, so it takes a line of its own.  Each block here ends with such a paragraph.</p>
+                <example>
+                    <title>Closing with a Bulleted List</title>
+                    <p>This <tag>example</tag> ends with a paragraph whose final child is an unordered list, and the first item has two words so that a justified last line would be visible.<ul>
+                        <li><p>first item</p></li>
+                        <li><p>second</p></li>
+                        <li><p>third</p></li>
+                    </ul></p>
+                </example>
+                <example>
+                    <title>A List, Then More Text</title>
+                    <p>Here the paragraph continues after the list, so its last line is running text, but the list is still inside the paragraph.<ol>
+                        <li><p>one item</p></li>
+                        <li><p>another item</p></li>
+                    </ol>The paragraph resumes here and ends with words, not a list.</p>
+                </example>
+                <example>
+                    <title>Closing with a Code Display</title>
+                    <p>A paragraph can also end with a <tag>cd</tag>, a short display of code, as in<cd>
+                        <cline>print("the last thing")</cline>
+                    </cd></p>
+                </example>
+                <example>
+                    <title>Closing with Displayed Mathematics</title>
+                    <p>And a paragraph can end with displayed mathematics, the case that has always placed the mark on its own line, given here for comparison:<md>
+                        <mrow>a^2 + b^2 \amp = c^2</mrow>
+                    </md></p>
+                </example>
+                <definition>
+                    <title>A Statement Closing with a Description List</title>
+                    <statement>
+                        <p>A <term>closing list</term> is a list that is the final child of a block's final paragraph, of any of three kinds; here the paragraph closes a <tag>statement</tag>.<dl>
+                            <li><title>ordered</title><p>numbered or lettered</p></li>
+                            <li><title>unordered</title><p>bulleted</p></li>
+                            <li><title>description</title><p>this one, with a term for each item</p></li>
+                        </dl></p>
+                    </statement>
+                </definition>
+                <theorem>
+                    <title>A Proof Closing with a List</title>
+                    <statement>
+                        <p>Every proof that ends with a list is followed by its mark on a line of its own.</p>
+                    </statement>
+                    <proof>
+                        <p>The proof has two cases.<ol>
+                            <li><p>The proof ends with running text, and the mark rides its last line.</p></li>
+                            <li><p>The proof ends with a list, as this one does, and the mark takes the next line.</p></li>
+                        </ol></p>
+                    </proof>
+                </theorem>
+            </subsection>
             <subsection>
                 <title>Miscellaneous Blocks</title>
                 <assemblage>
@@ -3551,6 +3672,19 @@ along with PreTeXt.  If not, see <http://www.gnu.org/licenses/>.
                     <image source="images/nz-landscape.jpg" width="80%"/>
                 </figure>
 
+                <p>Raster formats are not ideal in that they do not scale well. But sometimes they are the only option. An ideal size (in pixels) for a raster image is at least 150 pixels per inch (PPI). If you have a raster image that is too small, then it will be scaled up and will look pixelated.  If you have a raster image that is larger than the content width, then it will be scaled down and will generally look fine. And in some presentations there may be a way for the reader to see the high-resolution version. Providing an image that is significantly larger than needed can bloat your book and increase loading times, so avoid providing images that are many multiples of the required size.</p>
+
+                <p>Here is a small raster image based on a screenshot, as a test of scaling. The natural size of the image is 139 pixels by 127 pixels but many presentations will scale it beyond the natural size.</p>
+
+                <figure>
+                    <caption>A portion of the UI for the PreTeXt tools plugin for VSCode.</caption>
+                    <image source="images/vscode-pretext-raster-sample.png" width="60%">
+                        <shortdescription>
+                            a row of toolbar buttons from the PreTeXt plugin for VSCode
+                        </shortdescription>
+                    </image>
+                </figure>
+
                 <p>If you have existing images that are vector graphics, then PDF format works best for <latex/> output and SVG format works best for HTML.  The utility <c>pdf2svg</c> works well for converting PDF to SVG.  In this case, specify your source as a filename, but leave off the file extension, and the appropriate version will be used for the current output format.</p>
 
                 <p>The image below is provided from a PDF file in <latex/> output, and was converted to an SVG for use with the HTML output.  It has been explicitly scaled to a width of 65% of the text width.  It has a <tag>description</tag>, but no <tag>shortdescription</tag>, so is testing that scenario.</p>
@@ -3561,6 +3695,38 @@ along with PreTeXt.  If not, see <http://www.gnu.org/licenses/>.
                         <description><p>A circular arrangment of <m>16</m> dots (<term>vertices</term>) with <m>120</m> straight lines (<term>edges</term>), joining every pair of dots.</p></description>
                     </image>
                 </figure>
+
+                <p>A long description is not constrained by the width of its image.  In <init>HTML</init> and <init>EPUB</init> output a revealed description is wide enough to read comfortably, however narrow the image.  In <init>HTML</init> output it is centered on the image, but stays within the text.  <init>EPUB</init> output ignores the margins of an image, so there the description is centered on the text.  (Within a panel of a <tag>sidebyside</tag> the description fills the panel instead.)  The two figures below are narrow versions of the previous image, first centered, then pushed to the left by its margins, so in <init>HTML</init> output the second description begins at the left edge of the text.</p>
+
+                <figure xml:id="figure-complete-graph-narrow">
+                    <caption>A narrow complete graph, with a long description</caption>
+                    <image source="images/complete-graph" width="20%">
+                        <description>
+                            <p>A circular arrangement of <m>16</m> dots (<term>vertices</term>), evenly spaced like the hours on a clock face with four extra hours.  Every pair of dots is joined by a straight line segment (an <term>edge</term>), so there are <m>\binom{16}{2}=120</m> edges in all.</p>
+                            <p>Edges between neighboring dots trace out the perimeter of a regular <m>16</m>-sided polygon.  Edges between dots that are further apart cut across the interior, and the longest edges pass through, or very near, the center of the circle.</p>
+                            <p>So many edges cross each other that the interior becomes a dense web of lines, darkest near the center, where the most edges overlap, and lighter toward the perimeter.</p>
+                        </description>
+                    </image>
+                </figure>
+
+                <figure xml:id="figure-complete-graph-narrow-left">
+                    <caption>A narrow complete graph, off-center, with a long description</caption>
+                    <image source="images/complete-graph" width="20%" margins="5% 75%">
+                        <description>
+                            <p>The same complete graph on <m>16</m> vertices as the previous figure, now placed near the left margin of the text.</p>
+                            <p>A circular arrangement of <m>16</m> dots, with a straight line segment joining every pair of dots, for a total of <m>120</m> line segments.</p>
+                        </description>
+                    </image>
+                </figure>
+
+                <p>The next image is <em>not</em> inside a <tag>figure</tag>.  It is narrow and centered, and its long description should be as wide as those of the figures above.</p>
+
+                <image xml:id="image-complete-graph-narrow-bare" source="images/complete-graph" width="20%">
+                    <description>
+                        <p>A complete graph on <m>16</m> vertices, as in the figures above, but placed directly in the text, without a surrounding figure or caption.</p>
+                        <p>Sixteen dots are evenly spaced around a circle, and every pair of dots is joined by a straight line segment, for <m>120</m> line segments in all.  The segments cross so often that the interior of the circle becomes a dense web of lines, darkest near the center.</p>
+                    </description>
+                </image>
 
                 <remark>
                     <title>Footnote Buried</title>
@@ -6308,7 +6474,7 @@ along with PreTeXt.  If not, see <http://www.gnu.org/licenses/>.
                     </ol>
                 </list>
 
-                <p>This is a paragraph just outside the preceding named list, which references an item within, via the hybrid <attr>text</attr> attribute:  <xref ref="target-item" text="type-hybrid"/>.</p>
+                <p>This is a paragraph just outside the preceding named list, which references an item within, via the hybrid <attr>text</attr> attribute:  <xref ref="target-item" text="type-hybrid"/>.  This paragraph is in the same section as the list, so the number of the list is shortened, just as it is for a hybrid cross-reference to the list itself:  <xref ref="list-to-reference" text="type-hybrid"/>.</p>
 
                 <p><idx><h>list</h></idx>This is a paragraph with three lists contained within it.  For HTML output we have to <q>inside-out</q> the lists.<ol>
                     <li>A one item ordered list.</li>
@@ -6371,16 +6537,26 @@ along with PreTeXt.  If not, see <http://www.gnu.org/licenses/>.
                 <title>Exercises (with lists)</title>
 
                 <exercise>
-                    <statement>
-                        <p>This exercise should have several parts, and labels should follow the defaults for second-level lists (since the exercise is numbered according to the top-level default).<ol>
-                            <li><p>Exercise 1, first part.</p></li>
-                            <li><p>Exercise 1, second part.<ol>
-                                    <li xml:id="exercise-one-two-one"><p>Exercise 1, second part, first refinement.</p></li>
-                                </ol></p>
-                            </li>
-                            <li xml:id="exercise-one-three"><p>Exercise 1, third part.</p></li>
+                    <introduction>
+                        <p>This exercise has several parts, each a <tag>task</tag>, so the parts are labeled with letters, and a part within a part with Roman numerals.  An ordered list inside a part is an anonymous list, with labels following the defaults for a top-level list, and with no number from the exercise.</p>
+                    </introduction>
+                    <task>
+                        <p>Exercise 1, first part, with a list.<ol>
+                            <li><p>First item of the list.</p></li>
+                            <li><p>Second item of the list.</p></li>
                         </ol></p>
-                    </statement>
+                    </task>
+                    <task>
+                        <introduction>
+                            <p>Exercise 1, second part.</p>
+                        </introduction>
+                        <task xml:id="exercise-one-two-one">
+                            <p>Exercise 1, second part, first refinement.</p>
+                        </task>
+                    </task>
+                    <task xml:id="exercise-one-three">
+                        <p>Exercise 1, third part.</p>
+                    </task>
                 </exercise>
 
                 <exercise>
@@ -6414,7 +6590,7 @@ along with PreTeXt.  If not, see <http://www.gnu.org/licenses/>.
 
 
                 <conclusion>
-                    <p>A small test of cross-references to subsidiary parts of exercises.  Exercise 1, third part: <xref ref="exercise-one-three" text="global"/>.  Exercise 1, second part, first refinement: <xref ref="exercise-one-two-one" text="global"/>.</p>
+                    <p>A small test of cross-references to the tasks of an exercise.  Exercise 1, third part: <xref ref="exercise-one-three" text="global"/>.  Exercise 1, second part, first refinement: <xref ref="exercise-one-two-one" text="global"/>.</p>
                 </conclusion>
 
             </exercises>
@@ -6648,6 +6824,8 @@ along with PreTeXt.  If not, see <http://www.gnu.org/licenses/>.
                 </tabular>
             </table>
 
+            <p>The last row of the next table gives each cell a bottom rule of a different width, so in <latex/> output it tests three partial rules side by side.</p>
+
             <table>
                 <title>Progressively Thicker Rules Example</title>
                 <tabular top="minor" left="minor" halign="center">
@@ -6669,6 +6847,29 @@ along with PreTeXt.  If not, see <http://www.gnu.org/licenses/>.
                         <cell bottom="minor">AAAA</cell>
                         <cell bottom="medium">BBBB</cell>
                         <cell bottom="major" right="major">CCCC</cell>
+                    </row>
+                </tabular>
+            </table>
+
+            <p>Generating empty header cells as <tag>th</tag> elements is an accessibility issue. They should render as <tag>td</tag> elements instead.  This next table tests that behavior.</p>
+
+            <table>
+                <title>Empty Header Stress Test</title>
+                <tabular row-headers="yes">
+                    <row header="yes">
+                        <cell><fillin characters="5"/></cell>
+                        <cell><nbsp/></cell>
+                        <cell></cell>
+                    </row>
+                    <row>
+                        <cell></cell>
+                        <cell>??</cell>
+                        <cell>??</cell>
+                    </row>
+                    <row>
+                        <cell>??</cell>
+                        <cell>??</cell>
+                        <cell>??</cell>
                     </row>
                 </tabular>
             </table>
@@ -9114,13 +9315,12 @@ along with PreTeXt.  If not, see <http://www.gnu.org/licenses/>.
                             fGraph = functiongraph(function(x) {
                               return a.Value()*x^2 + b.Value()*x + c.Value();
                             });
-                            P = glider(1,0, fGraph);
-                            Q = point(2,2)
-                                &lt;&lt; name:"P" &gt;&gt;;
-                            secant = line(P,Q)
+                            A = glider(1,0, fGraph);
+                            P = point(2,2);
+                            secant = line(A,P)
                               &lt;&lt; color: (function() {
-                                      m = (Q.Y() - P.Y())/(Q.X() - P.X());
-                                      dydx = 2*a.Value()*P.X() + b.Value();
+                                      m = (P.Y() - A.Y())/(P.X() - A.X());
+                                      dydx = 2*a.Value()*A.X() + b.Value();
                                       cVal = "red";
                                       if (abs(m-dydx) &lt; 0.001) {
                                           cVal = "blue";
@@ -9129,12 +9329,12 @@ along with PreTeXt.  If not, see <http://www.gnu.org/licenses/>.
                                   })
                               &gt;&gt;;
                             dydxValue = text(-4, 1.5, function() {
-                                    m = 2*a.Value()*P.X() + b.Value();
+                                    m = 2*a.Value()*A.X() + b.Value();
                                     return ("dy/dx = " + trunc(m,3));
                                 })
                                 &lt;&lt; frozen: true &gt;&gt;;
                             mValue = text(-4, 1, function() {
-                                  m = (Q.Y() - P.Y())/(Q.X() - P.X());
+                                  m = (P.Y() - A.Y())/(P.X() - A.X());
                                   return ("m = " + trunc(m,3));
                               })
                               &lt;&lt; frozen: true &gt;&gt;;
@@ -10849,7 +11049,7 @@ along with PreTeXt.  If not, see <http://www.gnu.org/licenses/>.
                 <li><p>A group of two exercises, with introduction, conclusion: <xref ref="exercisegroup-two-problems" text="type-global"/></p></li>
                 <li><p>Solution: A portion of an exercise, with its type name: <xref ref="solution-antiderivative" text="type-global"/></p></li>
                 <li><p>Parts of a complicated exercise: <xref ref="exercise-complicated-second-hint" text="type-global"/> <xref ref="exercise-complicated-first-answer" text="type-global"/></p></li>
-                <li><p>A subsidary part of an exercise: <xref ref="exercise-one-two-one" text="global"/></p></li>
+                <li><p>A task within a task of a divisional exercise: <xref ref="exercise-one-two-one" text="global"/></p></li>
                 <li><p>
                        <idx><h>knowl</h><h>nested</h></idx>
                    Three cross-references to individual exercises, but due to their location, they should have different <q>type names</q> in the cross-reference: in an <tag>exercises</tag> division, <xref ref="duplicate-divisional"  text="type-global"/>; in the narrative, <xref ref="exercise-essay"  text="type-global"/>; and in a <tag>worksheet</tag>, <xref ref="exercise-vector-addition"  text="type-global"/>.</p></li>
@@ -10860,6 +11060,7 @@ along with PreTeXt.  If not, see <http://www.gnu.org/licenses/>.
                 <li><p>Second color in rainbow list, but now as a local reference: <xref ref="rainbow-orange" text="type-local"/></p></li>
                 <li><p>An item in ordered list, but contained in an unordered list, hence without a number, so a cross-reference by number would be ambiguous.  So we use a cross-reference which relies on custom text: <xref ref="target-no-number" text="custom">No Number List Item</xref></p></li>
                 <li><p>Several examples of hybrid cross-references to list items within a named list can be found in, and adjacent to, <xref ref="list-to-reference" text="type-global"/>.</p></li>
+                <li><p>Hybrid cross-references to tasks of exercises in a worksheet are shortened within the worksheet, as in the first and last exercises of <xref ref="worksheet-dot-products" text="type-global"/>.  From here, the same hybrid cross-references have full numbers: <xref ref="dot-products-residual-length" text="type-hybrid"/> and <xref ref="dot-products-best-approximation" text="phrase-hybrid"/>.</p></li>
                 <li><p>An assemblage, which never has a number.  A cross-reference now requires content in the <c>xref</c> element, with <c>text='custom'</c>: <xref ref="assemblage-basics" text="custom">text to xref an assemblage</xref></p></li>
                 <li><p>A cross-reference to a list item in a description list, which has a title, but never a number: <xref ref="cpu-definition" text="title"/>.  Note that you need to include the attribute <c>text="title"</c> even if that is obvious from the situation.  This requirement may be relaxed in a future refactoring of the cross-reference system.</p></li>
                 <li><p>A very similar cross-reference to the previous one, but testing how final punctuation of titles is handled: <xref ref="bus-definition" text="title"/>.</p></li>
@@ -11554,6 +11755,16 @@ along with PreTeXt.  If not, see <http://www.gnu.org/licenses/>.
             </console>
 
             <p>Notice in the HTML version of the above example that when you highlight all, or a portion, of the listing for a cut-and-paste that the prompts are not included.</p>
+
+            <p>A <tag>console</tag> may start with output. This is useful if you are showing sample use of a program.</p>
+            <listing>
+                <title>Console Session: starting with program output</title>
+                <console>
+                    <output>Enter a number:</output>
+                    <input prompt="">42</input>
+                    <output>You entered 42.</output>
+                </console>
+            </listing>
 
             <p>Now a test of some listings (and pre-formatted text) in a block that likely has a background color in an HTML version.</p>
 
@@ -12810,6 +13021,26 @@ along with PreTeXt.  If not, see <http://www.gnu.org/licenses/>.
                     </sbsgroup>
                 </figure>
 
+                <p>A <c>sidebyside</c> divides the width among its panels, so two figures that each need the full width, a wide plot or a panoramic photograph, say, cannot share a row.  For these, a <c>figure</c> may hold a <c>stack</c> of two or more <c>figure</c>: the outer <c>figure</c> carries the number and the overall caption, and each interior <c>figure</c> is a subfigure with its own caption and a letter, as in <xref ref="figure-stack"/>.  A cross-reference may reach the whole, or a single subfigure such as <xref ref="figure-stack-below"/>.  An interior <c>figure</c> is restricted just as a <c>figure</c> occupying a panel: no layout elements, no media elements.</p>
+
+                <figure xml:id="figure-stack">
+                    <caption>Two figures, stacked</caption>
+                    <stack>
+                        <figure xml:id="figure-stack-above">
+                            <caption>A wide rectangle, full width</caption>
+                            <image source="images/cross-rectangle.png" width="100%">
+                                <shortdescription>a wide rectangle with a cross drawn through it</shortdescription>
+                            </image>
+                        </figure>
+                        <figure xml:id="figure-stack-below">
+                            <caption>A wide rectangle, nine-tenths width</caption>
+                            <image source="images/cross-rectangle.png" width="90%">
+                                <shortdescription>a wide rectangle with a cross drawn through it</shortdescription>
+                            </image>
+                        </figure>
+                    </stack>
+                </figure>
+
                 <p>A long poem, when placed into a <c>sidebyside</c> will not fit onto a physical page and will not break across pages.  With a <c>sbsgroup</c> you can put each stanza (say) into its own <c>sidebyside</c> and place something (commentary) next to it.  We include the <c>title</c> with the first stanza and the <c>author</c> with the last stanza.  This device can also be useful to attach commentary to specific stanzas.</p>
 
                 <sbsgroup widths="60% 40%">
@@ -13610,12 +13841,15 @@ along with PreTeXt.  If not, see <http://www.gnu.org/licenses/>.
             <p>Beyond a <c>statement</c>, an open problem can be followed by discussion appendages such as <c>status</c>, <c>discussion</c>, <c>opinion</c>, <c>suggestion</c>, or <c>context</c>, and, like a <c>project</c>, it may be divided into <c>task</c>s.</p>
 
             <openproblem>
+                <origins><xref ref="biblio-lay-article"/></origins>
                 <statement>
                     <p>Solve the Riemann Hypothesis<fn>Footnotes were once incomplete on open problems.</fn> <em>and</em> provide a short proof of Fermat's Last Theorem.</p>
                 </statement>
             </openproblem>
 
             <openquestion>
+                <creator>Goldbach</creator>
+                <origins><xref ref="biblio-judson-aata" detail="Chapter 3"/></origins>
                 <statement>
                     <p>Is every even integer greater than two the sum of two primes?</p>
                 </statement>
@@ -16121,7 +16355,9 @@ along with PreTeXt.  If not, see <http://www.gnu.org/licenses/>.
                 <sidebyside width="45%" margins="0%">
                     <exercise workspace="1in">
                         <statement>
-                            <p>Praesent rutrum scelerisque felis sit amet adipiscing. Phasellus in mollis velit. Nunc malesuada felis sit amet massa cursus, eget elementum neque viverra.</p>
+                            <p>This <tag>exercise</tag> is a panel of a <tag>sidebyside</tag>, and the image below is not a panel.  So it is sized by its own <attr>width</attr> of 50%, relative to the available width where it sits.</p>
+
+                            <image width="50%" source="images/cross-square.png"/>
                         </statement>
                     </exercise>
 
@@ -16212,7 +16448,7 @@ along with PreTeXt.  If not, see <http://www.gnu.org/licenses/>.
                 </sidebyside>
             </worksheet>
 
-            <worksheet label="worksheet-dot-products" courseid="MAT-150" series="Activity" seriescode="13">
+            <worksheet xml:id="worksheet-dot-products" label="worksheet-dot-products" courseid="MAT-150" series="Activity" seriescode="13">
               <title>Dot products and projection</title>
                 <sidebyside width="45%" margins="0%">
                     <exercise>
@@ -16224,10 +16460,10 @@ along with PreTeXt.  If not, see <http://www.gnu.org/licenses/>.
                             <m>{\vec v}_4 = (-2,1,0)</m>.
                             Find the values of the following expressions:</p>
                         </introduction>
-                        <task workspace="1in">
+                        <task xml:id="dot-products-planar-vectors" workspace="1in">
                           <p><m>{\vec v}_1 \cdot {\vec v}_2 = <fillin/></m></p>
                         </task>
-                        <task workspace="1.0in">
+                        <task xml:id="dot-products-spatial-vectors" workspace="1.0in">
                           <p><m>{\vec v}_3 \cdot {\vec v}_4 = <fillin/></m></p>
                         </task>
                         <task workspace="1in">
@@ -16237,7 +16473,7 @@ along with PreTeXt.  If not, see <http://www.gnu.org/licenses/>.
                           <p><m>\lVert{\vec v}_4\rVert = <fillin/></m></p>
                         </task>
                         <task workspace="1in">
-                          <p>Are any of these vectors perpendicular to each other? <fillin/></p>
+                          <p>Based on <xref ref="dot-products-planar-vectors" text="type-hybrid"/> and <xref ref="dot-products-spatial-vectors" text="type-hybrid"/>, are any of these vectors perpendicular to each other? <fillin/></p>
                       </task>
                     </exercise>
 
@@ -16290,7 +16526,7 @@ along with PreTeXt.  If not, see <http://www.gnu.org/licenses/>.
                             <p>Check that there is no solution <m>m</m> that makes the equation true.</p>
                         </task>
 
-                        <task>
+                        <task xml:id="dot-products-best-approximation">
                             <p>Use projection to find the best approximation <m>\hat m</m>.</p>
                         </task>
 
@@ -16302,7 +16538,7 @@ along with PreTeXt.  If not, see <http://www.gnu.org/licenses/>.
                             <p>Compute the residual vector.</p>
                         </task>
 
-                        <task>
+                        <task xml:id="dot-products-residual-length">
                             <p>Compute the length of the residual vector and explain what it means.</p>
                         </task>
                     </exercise>
@@ -16319,10 +16555,10 @@ along with PreTeXt.  If not, see <http://www.gnu.org/licenses/>.
                             <p>Write the system in vector form.<fn>Another footnote</fn></p>
                         </task>
                         <task workspace="3.9in">
-                            <p>Find the best estimate, <m>\hat t</m>, of <m>t</m> using projection.</p>
+                            <p>Find the best estimate, <m>\hat t</m>, of <m>t</m> using projection, as in <xref ref="dot-products-best-approximation" text="phrase-hybrid"/>.</p>
                         </task>
                         <task workspace="2in">
-                            <p>Compute the length of the residual vector.</p>
+                            <p>Compute the length of the residual vector, and compare with <xref ref="dot-products-residual-length" text="type-hybrid"/>.</p>
                         </task>
                     </exercise>
                 </sidebyside>
@@ -16334,11 +16570,6 @@ along with PreTeXt.  If not, see <http://www.gnu.org/licenses/>.
                       Just a simple activity here.
                     </p>
                   </statement>
-                  <solution>
-                    <p>
-                        This is the solution to the simple activity. 
-                    </p>
-                  </solution>
                 </activity>
                 <activity workspace="1in">
                   <statement>
@@ -16346,11 +16577,6 @@ along with PreTeXt.  If not, see <http://www.gnu.org/licenses/>.
                       Here is a second activity.
                     </p>
                   </statement>
-                  <answer>
-                    <p>
-                        This is the answer to the second activity.
-                    </p>
-                  </answer>
                 </activity>
             </worksheet>
             <worksheet label="worksheet-activity-with-task">
@@ -16405,11 +16631,6 @@ along with PreTeXt.  If not, see <http://www.gnu.org/licenses/>.
                     <statement>
                         <p>Apple</p>
                     </statement>
-                    <answer>
-                        <p>
-                            Fruit.
-                        </p>
-                    </answer>
                 </exercise>
 
                 <exercise workspace="1in">
@@ -16526,6 +16747,218 @@ along with PreTeXt.  If not, see <http://www.gnu.org/licenses/>.
                     <statement>
                         <p>Jackfruit</p>
                     </statement>
+                </exercise>
+            </worksheet>
+
+            <worksheet label="worksheet-long-blocks">
+                <title>Blocks Taller Than a Page</title>
+                <introduction>
+                    <p>This is a mock worksheet for testing the print preview when a single block is taller than a page.  Such a block is cut between the paragraphs, displays, and list items it holds, and the pieces go onto as many pages as they need.  Nothing here should run off the foot of a page, with the hints, answers, and solutions shown or hidden.</p>
+                </introduction>
+
+                <exercise workspace="2in">
+                    <statement>
+                        <p>Show that the sum of the first <m>n</m> odd positive integers is <m>n^2</m>.  The solution is far longer than it needs to be.</p>
+                    </statement>
+                    <hint>
+                        <p>Induction.</p>
+                    </hint>
+                    <solution>
+                        <p>We argue by induction on <m>n</m>, after a great deal of preparation.  Write <m>S(n)</m> for the sum, so that<md>S(n)=\sum_{k=1}^{n}(2k-1)=1+3+5+\cdots+(2n-1)</md> and the claim is that <m>S(n)=n^2</m>.</p>
+
+                        <p>Paragraph 1 of 9 in this solution.  The page breaks of a printout fall between rows, and a row is ordinarily a whole block.  A block taller than the page has nowhere to break, so it is cut between the blocks it holds.  Look for a page break that falls before or after this paragraph, and never through it.</p>
+
+                        <p>Paragraph 2 of 9 in this solution.  A block taller than the page has nowhere to break, so it is cut between the blocks it holds.  Each piece after the first is a row of its own, and may open a page.  Look for a page break that falls before or after this paragraph, and never through it.</p>
+
+                        <p>Paragraph 3 of 9 in this solution.  Each piece after the first is a row of its own, and may open a page.  The space between two pieces should be the space the two blocks had before the cut.  Look for a page break that falls before or after this paragraph, and never through it.</p>
+
+                        <p>Paragraph 4 of 9 in this solution.  The space between two pieces should be the space the two blocks had before the cut.  A heading stays with the block that follows it, so it never closes a page.  Look for a page break that falls before or after this paragraph, and never through it.</p>
+
+                        <p>Paragraph 5 of 9 in this solution.  A heading stays with the block that follows it, so it never closes a page.  Reveal and hide the hints, answers, and solutions, and the pieces come and go together.  Look for a page break that falls before or after this paragraph, and never through it.</p>
+
+                        <p>Paragraph 6 of 9 in this solution.  Reveal and hide the hints, answers, and solutions, and the pieces come and go together.  The page breaks of a printout fall between rows, and a row is ordinarily a whole block.  Look for a page break that falls before or after this paragraph, and never through it.</p>
+
+                        <p>Paragraph 7 of 9 in this solution.  The page breaks of a printout fall between rows, and a row is ordinarily a whole block.  A block taller than the page has nowhere to break, so it is cut between the blocks it holds.  Look for a page break that falls before or after this paragraph, and never through it.</p>
+
+                        <p>Paragraph 8 of 9 in this solution.  A block taller than the page has nowhere to break, so it is cut between the blocks it holds.  Each piece after the first is a row of its own, and may open a page.  Look for a page break that falls before or after this paragraph, and never through it.</p>
+
+                        <p>Paragraph 9 of 9 in this solution.  Each piece after the first is a row of its own, and may open a page.  The space between two pieces should be the space the two blocks had before the cut.  Look for a page break that falls before or after this paragraph, and never through it.</p>
+
+                        <p>The first cases can be checked by hand.<ol>
+                            <li><p><m>S(1)=1=1^2</m>.</p></li>
+                            <li><p><m>S(2)=1+3=4=2^2</m>.</p></li>
+                            <li><p><m>S(3)=1+3+5=9=3^2</m>.</p></li>
+                            <li><p><m>S(4)=1+3+5+7=16=4^2</m>.</p></li>
+                            <li><p><m>S(5)=1+3+5+7+9=25=5^2</m>.</p></li>
+                            <li><p><m>S(6)=1+3+5+7+9+11=36=6^2</m>.</p></li>
+                        </ol></p>
+
+                        <p>Now suppose <m>S(n)=n^2</m>.  Then<md>S(n+1)=S(n)+\bigl(2(n+1)-1\bigr)=n^2+2n+1=(n+1)^2</md> which is the claim for <m>n+1</m>.</p>
+
+                        <p>Paragraph 1 of 9 in this solution.  The page breaks of a printout fall between rows, and a row is ordinarily a whole block.  A block taller than the page has nowhere to break, so it is cut between the blocks it holds.  Look for a page break that falls before or after this paragraph, and never through it.</p>
+
+                        <p>Paragraph 2 of 9 in this solution.  A block taller than the page has nowhere to break, so it is cut between the blocks it holds.  Each piece after the first is a row of its own, and may open a page.  Look for a page break that falls before or after this paragraph, and never through it.</p>
+
+                        <p>Paragraph 3 of 9 in this solution.  Each piece after the first is a row of its own, and may open a page.  The space between two pieces should be the space the two blocks had before the cut.  Look for a page break that falls before or after this paragraph, and never through it.</p>
+
+                        <p>Paragraph 4 of 9 in this solution.  The space between two pieces should be the space the two blocks had before the cut.  A heading stays with the block that follows it, so it never closes a page.  Look for a page break that falls before or after this paragraph, and never through it.</p>
+
+                        <p>Paragraph 5 of 9 in this solution.  A heading stays with the block that follows it, so it never closes a page.  Reveal and hide the hints, answers, and solutions, and the pieces come and go together.  Look for a page break that falls before or after this paragraph, and never through it.</p>
+
+                        <p>Paragraph 6 of 9 in this solution.  Reveal and hide the hints, answers, and solutions, and the pieces come and go together.  The page breaks of a printout fall between rows, and a row is ordinarily a whole block.  Look for a page break that falls before or after this paragraph, and never through it.</p>
+
+                        <p>Paragraph 7 of 9 in this solution.  The page breaks of a printout fall between rows, and a row is ordinarily a whole block.  A block taller than the page has nowhere to break, so it is cut between the blocks it holds.  Look for a page break that falls before or after this paragraph, and never through it.</p>
+
+                        <p>Paragraph 8 of 9 in this solution.  A block taller than the page has nowhere to break, so it is cut between the blocks it holds.  Each piece after the first is a row of its own, and may open a page.  Look for a page break that falls before or after this paragraph, and never through it.</p>
+
+                        <p>Paragraph 9 of 9 in this solution.  Each piece after the first is a row of its own, and may open a page.  The space between two pieces should be the space the two blocks had before the cut.  Look for a page break that falls before or after this paragraph, and never through it.</p>
+                    </solution>
+                </exercise>
+
+                <remark>
+                    <title>A Long Remark</title>
+                    <p>A block that is not a hint, answer, or solution is cut the same way when it is taller than a page.  The paragraphs of this remark should be spaced on every page as they are on the first.</p>
+
+                    <p>Paragraph 1 of 16 in this remark.  The page breaks of a printout fall between rows, and a row is ordinarily a whole block.  A block taller than the page has nowhere to break, so it is cut between the blocks it holds.  Look for a page break that falls before or after this paragraph, and never through it.</p>
+
+                    <p>Paragraph 2 of 16 in this remark.  A block taller than the page has nowhere to break, so it is cut between the blocks it holds.  Each piece after the first is a row of its own, and may open a page.  Look for a page break that falls before or after this paragraph, and never through it.</p>
+
+                    <p>Paragraph 3 of 16 in this remark.  Each piece after the first is a row of its own, and may open a page.  The space between two pieces should be the space the two blocks had before the cut.  Look for a page break that falls before or after this paragraph, and never through it.</p>
+
+                    <p>Paragraph 4 of 16 in this remark.  The space between two pieces should be the space the two blocks had before the cut.  A heading stays with the block that follows it, so it never closes a page.  Look for a page break that falls before or after this paragraph, and never through it.</p>
+
+                    <p>Paragraph 5 of 16 in this remark.  A heading stays with the block that follows it, so it never closes a page.  Reveal and hide the hints, answers, and solutions, and the pieces come and go together.  Look for a page break that falls before or after this paragraph, and never through it.</p>
+
+                    <p>Paragraph 6 of 16 in this remark.  Reveal and hide the hints, answers, and solutions, and the pieces come and go together.  The page breaks of a printout fall between rows, and a row is ordinarily a whole block.  Look for a page break that falls before or after this paragraph, and never through it.</p>
+
+                    <p>Paragraph 7 of 16 in this remark.  The page breaks of a printout fall between rows, and a row is ordinarily a whole block.  A block taller than the page has nowhere to break, so it is cut between the blocks it holds.  Look for a page break that falls before or after this paragraph, and never through it.</p>
+
+                    <p>Paragraph 8 of 16 in this remark.  A block taller than the page has nowhere to break, so it is cut between the blocks it holds.  Each piece after the first is a row of its own, and may open a page.  Look for a page break that falls before or after this paragraph, and never through it.</p>
+
+                    <p>Paragraph 9 of 16 in this remark.  Each piece after the first is a row of its own, and may open a page.  The space between two pieces should be the space the two blocks had before the cut.  Look for a page break that falls before or after this paragraph, and never through it.</p>
+
+                    <p>Paragraph 10 of 16 in this remark.  The space between two pieces should be the space the two blocks had before the cut.  A heading stays with the block that follows it, so it never closes a page.  Look for a page break that falls before or after this paragraph, and never through it.</p>
+
+                    <p>Paragraph 11 of 16 in this remark.  A heading stays with the block that follows it, so it never closes a page.  Reveal and hide the hints, answers, and solutions, and the pieces come and go together.  Look for a page break that falls before or after this paragraph, and never through it.</p>
+
+                    <p>Paragraph 12 of 16 in this remark.  Reveal and hide the hints, answers, and solutions, and the pieces come and go together.  The page breaks of a printout fall between rows, and a row is ordinarily a whole block.  Look for a page break that falls before or after this paragraph, and never through it.</p>
+
+                    <p>Paragraph 13 of 16 in this remark.  The page breaks of a printout fall between rows, and a row is ordinarily a whole block.  A block taller than the page has nowhere to break, so it is cut between the blocks it holds.  Look for a page break that falls before or after this paragraph, and never through it.</p>
+
+                    <p>Paragraph 14 of 16 in this remark.  A block taller than the page has nowhere to break, so it is cut between the blocks it holds.  Each piece after the first is a row of its own, and may open a page.  Look for a page break that falls before or after this paragraph, and never through it.</p>
+
+                    <p>Paragraph 15 of 16 in this remark.  Each piece after the first is a row of its own, and may open a page.  The space between two pieces should be the space the two blocks had before the cut.  Look for a page break that falls before or after this paragraph, and never through it.</p>
+
+                    <p>Paragraph 16 of 16 in this remark.  The space between two pieces should be the space the two blocks had before the cut.  A heading stays with the block that follows it, so it never closes a page.  Look for a page break that falls before or after this paragraph, and never through it.</p>
+                </remark>
+
+                <exercise workspace="1in">
+                    <statement>
+                        <p>Name the parts of a printout.  The hint is a long description list, which is cut ahead of a term and never between a term and its description.</p>
+                    </statement>
+                    <hint>
+                        <p>Some terms.<dl>
+                            <li>
+                                <title>Row</title>
+                                <p>A block that pagination places whole.  This is term 1 of 14, and its description stays on the page where the term is.  A description needs a few lines of text before enough of them, one after another, are taller than a page.</p>
+                            </li>
+                            <li>
+                                <title>Page</title>
+                                <p>A sheet of paper, less its margins.  This is term 2 of 14, and its description stays on the page where the term is.  A description needs a few lines of text before enough of them, one after another, are taller than a page.</p>
+                            </li>
+                            <li>
+                                <title>Workspace</title>
+                                <p>Blank room left for writing.  This is term 3 of 14, and its description stays on the page where the term is.  A description needs a few lines of text before enough of them, one after another, are taller than a page.</p>
+                            </li>
+                            <li>
+                                <title>Spillover</title>
+                                <p>A page added for what no longer fits.  This is term 4 of 14, and its description stays on the page where the term is.  A description needs a few lines of text before enough of them, one after another, are taller than a page.</p>
+                            </li>
+                            <li>
+                                <title>Header</title>
+                                <p>A band across the top of a page.  This is term 5 of 14, and its description stays on the page where the term is.  A description needs a few lines of text before enough of them, one after another, are taller than a page.</p>
+                            </li>
+                            <li>
+                                <title>Footer</title>
+                                <p>A band across the foot of a page.  This is term 6 of 14, and its description stays on the page where the term is.  A description needs a few lines of text before enough of them, one after another, are taller than a page.</p>
+                            </li>
+                            <li>
+                                <title>Footnote</title>
+                                <p>A note set at the foot of the page that refers to it.  This is term 7 of 14, and its description stays on the page where the term is.  A description needs a few lines of text before enough of them, one after another, are taller than a page.</p>
+                            </li>
+                            <li>
+                                <title>Hint</title>
+                                <p>A nudge toward an answer.  This is term 8 of 14, and its description stays on the page where the term is.  A description needs a few lines of text before enough of them, one after another, are taller than a page.</p>
+                            </li>
+                            <li>
+                                <title>Answer</title>
+                                <p>A final result, without the reasoning.  This is term 9 of 14, and its description stays on the page where the term is.  A description needs a few lines of text before enough of them, one after another, are taller than a page.</p>
+                            </li>
+                            <li>
+                                <title>Solution</title>
+                                <p>A full account of the reasoning.  This is term 10 of 14, and its description stays on the page where the term is.  A description needs a few lines of text before enough of them, one after another, are taller than a page.</p>
+                            </li>
+                            <li>
+                                <title>Margin</title>
+                                <p>The room between the paper's edge and the text.  This is term 11 of 14, and its description stays on the page where the term is.  A description needs a few lines of text before enough of them, one after another, are taller than a page.</p>
+                            </li>
+                            <li>
+                                <title>Piece</title>
+                                <p>A part of a block that was cut.  This is term 12 of 14, and its description stays on the page where the term is.  A description needs a few lines of text before enough of them, one after another, are taller than a page.</p>
+                            </li>
+                            <li>
+                                <title>Continuation</title>
+                                <p>A piece after the first.  This is term 13 of 14, and its description stays on the page where the term is.  A description needs a few lines of text before enough of them, one after another, are taller than a page.</p>
+                            </li>
+                            <li>
+                                <title>Group</title>
+                                <p>A question with its solutions and workspace.  This is term 14 of 14, and its description stays on the page where the term is.  A description needs a few lines of text before enough of them, one after another, are taller than a page.</p>
+                            </li>
+                        </dl></p>
+                    </hint>
+                </exercise>
+
+                <exercise>
+                    <statement>
+                        <p>This exercise has no workspace, and it closes the worksheet with a long solution.  With the solution hidden, no blank page should follow this one.</p>
+                    </statement>
+                    <solution>
+                        <p>Paragraph 1 of 18 in this solution.  The page breaks of a printout fall between rows, and a row is ordinarily a whole block.  A block taller than the page has nowhere to break, so it is cut between the blocks it holds.  Look for a page break that falls before or after this paragraph, and never through it.</p>
+
+                        <p>Paragraph 2 of 18 in this solution.  A block taller than the page has nowhere to break, so it is cut between the blocks it holds.  Each piece after the first is a row of its own, and may open a page.  Look for a page break that falls before or after this paragraph, and never through it.</p>
+
+                        <p>Paragraph 3 of 18 in this solution.  Each piece after the first is a row of its own, and may open a page.  The space between two pieces should be the space the two blocks had before the cut.  Look for a page break that falls before or after this paragraph, and never through it.</p>
+
+                        <p>Paragraph 4 of 18 in this solution.  The space between two pieces should be the space the two blocks had before the cut.  A heading stays with the block that follows it, so it never closes a page.  Look for a page break that falls before or after this paragraph, and never through it.</p>
+
+                        <p>Paragraph 5 of 18 in this solution.  A heading stays with the block that follows it, so it never closes a page.  Reveal and hide the hints, answers, and solutions, and the pieces come and go together.  Look for a page break that falls before or after this paragraph, and never through it.</p>
+
+                        <p>Paragraph 6 of 18 in this solution.  Reveal and hide the hints, answers, and solutions, and the pieces come and go together.  The page breaks of a printout fall between rows, and a row is ordinarily a whole block.  Look for a page break that falls before or after this paragraph, and never through it.</p>
+
+                        <p>Paragraph 7 of 18 in this solution.  The page breaks of a printout fall between rows, and a row is ordinarily a whole block.  A block taller than the page has nowhere to break, so it is cut between the blocks it holds.  Look for a page break that falls before or after this paragraph, and never through it.</p>
+
+                        <p>Paragraph 8 of 18 in this solution.  A block taller than the page has nowhere to break, so it is cut between the blocks it holds.  Each piece after the first is a row of its own, and may open a page.  Look for a page break that falls before or after this paragraph, and never through it.</p>
+
+                        <p>Paragraph 9 of 18 in this solution.  Each piece after the first is a row of its own, and may open a page.  The space between two pieces should be the space the two blocks had before the cut.  Look for a page break that falls before or after this paragraph, and never through it.</p>
+
+                        <p>Paragraph 10 of 18 in this solution.  The space between two pieces should be the space the two blocks had before the cut.  A heading stays with the block that follows it, so it never closes a page.  Look for a page break that falls before or after this paragraph, and never through it.</p>
+
+                        <p>Paragraph 11 of 18 in this solution.  A heading stays with the block that follows it, so it never closes a page.  Reveal and hide the hints, answers, and solutions, and the pieces come and go together.  Look for a page break that falls before or after this paragraph, and never through it.</p>
+
+                        <p>Paragraph 12 of 18 in this solution.  Reveal and hide the hints, answers, and solutions, and the pieces come and go together.  The page breaks of a printout fall between rows, and a row is ordinarily a whole block.  Look for a page break that falls before or after this paragraph, and never through it.</p>
+
+                        <p>Paragraph 13 of 18 in this solution.  The page breaks of a printout fall between rows, and a row is ordinarily a whole block.  A block taller than the page has nowhere to break, so it is cut between the blocks it holds.  Look for a page break that falls before or after this paragraph, and never through it.</p>
+
+                        <p>Paragraph 14 of 18 in this solution.  A block taller than the page has nowhere to break, so it is cut between the blocks it holds.  Each piece after the first is a row of its own, and may open a page.  Look for a page break that falls before or after this paragraph, and never through it.</p>
+
+                        <p>Paragraph 15 of 18 in this solution.  Each piece after the first is a row of its own, and may open a page.  The space between two pieces should be the space the two blocks had before the cut.  Look for a page break that falls before or after this paragraph, and never through it.</p>
+
+                        <p>Paragraph 16 of 18 in this solution.  The space between two pieces should be the space the two blocks had before the cut.  A heading stays with the block that follows it, so it never closes a page.  Look for a page break that falls before or after this paragraph, and never through it.</p>
+
+                        <p>Paragraph 17 of 18 in this solution.  A heading stays with the block that follows it, so it never closes a page.  Reveal and hide the hints, answers, and solutions, and the pieces come and go together.  Look for a page break that falls before or after this paragraph, and never through it.</p>
+
+                        <p>Paragraph 18 of 18 in this solution.  Reveal and hide the hints, answers, and solutions, and the pieces come and go together.  The page breaks of a printout fall between rows, and a row is ordinarily a whole block.  Look for a page break that falls before or after this paragraph, and never through it.</p>
+                    </solution>
                 </exercise>
             </worksheet>
 
@@ -17789,6 +18222,7 @@ along with PreTeXt.  If not, see <http://www.gnu.org/licenses/>.
                     </author>
                     <title>Subspaces and Echelon Forms</title>
                     <container-title>The College Mathematics Journal</container-title>
+                    <container-title-short>College Math. J.</container-title-short>
                     <volume>24</volume>
                     <number>1</number>
                     <issued>
@@ -17810,6 +18244,7 @@ along with PreTeXt.  If not, see <http://www.gnu.org/licenses/>.
                     </author>
                     <title>Mean values of <m>L</m>-functions and symmetry</title>
                     <container-title>International Mathematics Research Notices</container-title>
+                    <container-title-short>Internat. Math. Res. Notices</container-title-short>
                     <volume>17</volume>
                     <issued>
                         <date year="2000"/>
@@ -17865,6 +18300,11 @@ along with PreTeXt.  If not, see <http://www.gnu.org/licenses/>.
                     </editor>
                     <title>Finite Fields and Their Applications</title>
                     <container-title>Topics in Modern Algebra</container-title>
+                    <collection-title>Lectures on Algebra</collection-title>
+                    <collection-number>12</collection-number>
+                    <volume>1</volume>
+                    <number-of-volumes>2</number-of-volumes>
+                    <chapter-number>3</chapter-number>
                     <issued>
                         <date year="2010"/>
                     </issued>
@@ -17890,10 +18330,14 @@ along with PreTeXt.  If not, see <http://www.gnu.org/licenses/>.
                     </author>
                     <title>A Fast Algorithm for Matrix Factorization</title>
                     <container-title>Proceedings of the International Congress of Mathematicians</container-title>
+                    <event>International Congress of Mathematicians</event>
                     <issued>
                         <date year="2018"/>
                     </issued>
                     <page>1123-1140</page>
+                    <archive>Institutional Repository</archive>
+                    <archive_location>item 4471</archive_location>
+                    <status>accepted manuscript</status>
                 </biblio>
 
                 <biblio xml:id="csl-tao" type="thesis">
@@ -17917,7 +18361,8 @@ along with PreTeXt.  If not, see <http://www.gnu.org/licenses/>.
                             <literal>The Sage Developers</literal>
                         </name>
                     </author>
-                    <title>SageMath, the Sage Mathematics Software System (Version 10.3)</title>
+                    <title>SageMath, the Sage Mathematics Software System</title>
+                    <version>10.3</version>
                     <issued>
                         <date year="2024"/>
                     </issued>
@@ -18438,13 +18883,13 @@ along with PreTeXt.  If not, see <http://www.gnu.org/licenses/>.
             <appendix xml:id="appendix-exercise-lists" label="appendix-exercise-lists">
                 <title>Lists of Exercises</title>
 
-                <p>Since <tag>exercise</tag> come in several flavors, we use <term>pseudo-elements</term> to specify the distinct types.  There are not many reading questions<mdash/>but here is a list of all of them, by section, using a <c>readingquestion</c> pseudo-element.</p>
+                <p>Since <tag>exercise</tag> come in several flavors, we use <term>pseudo-elements</term> to specify the distinct types.  These are the names a publication file uses for the same flavors.  There are not many reading questions<mdash/>but here is a list of all of them, by section, using an <c>exercise-reading</c> pseudo-element.</p>
 
-                <list-of elements="readingquestion" divisions="section" empty="no"/>
+                <list-of elements="exercise-reading" divisions="section" empty="no"/>
 
-                <p>And now a list of all the inline exercises, and including the title of every <tag>section</tag>, even if there is no inline exercise contained inside it.  The pseudo-element is <c>inlineexercise</c>.</p>
+                <p>And now a list of all the inline exercises, and including the title of every <tag>section</tag>, even if there is no inline exercise contained inside it.  The pseudo-element is <c>exercise-inline</c>.</p>
 
-                <list-of elements="inlineexercise" divisions="section" empty="yes"/>
+                <list-of elements="exercise-inline" divisions="section" empty="yes"/>
 
             </appendix>
 

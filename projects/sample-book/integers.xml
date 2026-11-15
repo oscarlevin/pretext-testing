@@ -25,14 +25,14 @@ along with PreTeXt.  If not, see <http://www.gnu.org/licenses/>.
 <!--                                               -->
 <!-- Copyright (C) 1997-2014  Thomas W. Judson     -->
 
-<chapter xml:id="integers" xmlns:xi="http://www.w3.org/2001/XInclude">
+<chapter xml:id="integers" label="integers" xmlns:xi="http://www.w3.org/2001/XInclude">
     <title>The Integers</title>
 
     <introduction>
         <p>The integers are the building blocks of mathematics. In this chapter we will investigate  the fundamental properties of the integers, including mathematical induction, the division algorithm, and the Fundamental Theorem of Arithmetic.</p>
     </introduction>
 
-    <section xml:id="section-math-induction">
+    <section xml:id="section-math-induction" label="section-math-induction">
         <title>Mathematical Induction and Math in a Title <m>A\notsubset B</m></title>
 
         <p>Suppose we wish to show that
@@ -113,7 +113,7 @@ along with PreTeXt.  If not, see <http://www.gnu.org/licenses/>.
             <statement>
                 <p>Let <m>S(n)</m> be a statement about integers for  <m>n \in {\mathbb N}</m> and suppose <m>S(n_0)</m> is true for some integer <m>n_0</m>.  If <m>S(n_0), S(n_0 + 1), \ldots, S(k)</m> imply that <m>S(k + 1)</m> for <m>k \geq n_0</m>, then the statement <m>S(n)</m> is true for all integers <m>n \geq n_0</m>. </p>
             </statement>
-        </principle>		
+        </principle>
 
         <!-- wording change.  Suggested by P. Diethelm.  TWJ 22/4/2013 -->
 
@@ -124,7 +124,7 @@ along with PreTeXt.  If not, see <http://www.gnu.org/licenses/>.
             <statement>
                 <p>Every nonempty subset of the natural numbers is well-ordered.</p>
             </statement>
-        </principle>		
+        </principle>
 
         <p>The Principle of Well-Ordering is equivalent to the Principle of Mathematical Induction.</p> 
 
@@ -159,7 +159,7 @@ along with PreTeXt.  If not, see <http://www.gnu.org/licenses/>.
         <p>Every good mathematician or computer scientist knows that looking at problems recursively, as opposed to explicitly, often results in better understanding of complex issues.</p>
     </section>
 
-    <section xml:id="section-division-algorithm">
+    <section xml:id="section-division-algorithm" label="section-division-algorithm">
         <title>The Division Algorithm</title>
 
         <introduction>
@@ -350,7 +350,7 @@ along with PreTeXt.  If not, see <http://www.gnu.org/licenses/>.
 
     <xi:include href="./exercises/integers.xml" />
 
-    <exercises>
+    <exercises xml:id="integers-programming-exercises" label="integers-programming-exercises">
         <title>Programming Exercises</title>
 
         <exercise xml:id="sieve-primes">
