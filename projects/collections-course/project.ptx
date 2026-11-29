@@ -18,6 +18,11 @@
     <target name="homework-scorm" source="main.ptx" format="html" compression="scorm"
             publication="publication.ptx" divisions="hw-01 hw-02 hw-03"
             output-filename="homework-scorm.zip" />
+    <!-- The same, keeping the numbers of the whole course: Homework 3's   -->
+    <!-- table is "Table 2" here, and "Table 1" in the target above        -->
+    <target name="homework-scorm-document" source="main.ptx" format="html" compression="scorm"
+            publication="publication.ptx" divisions="hw-01 hw-02 hw-03"
+            division-numbering="document" />
     <!-- Every worksheet with an xml:id: the three homeworks, and also the -->
     <!-- in-class activity, since a kind selects across the whole course   -->
     <target name="worksheets-scorm" source="main.ptx" format="html" compression="scorm"
