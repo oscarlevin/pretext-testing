@@ -1,0 +1,155 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- Homework 1.  Exercise types: true/false, multiple choice (one    -->
+<!-- answer and several), numeric fill-in, and a short answer, which   -->
+<!-- is the one type here that is not graded automatically.            -->
+<worksheet xml:id="hw-01">
+  <title>Homework 1: Sets</title>
+  <introduction>
+    <p>
+      <alert>Instructions:</alert> Complete all the exercises below and submit your work by the due date.
+      You may want to review <xref ref="def-subset"/> from the Week 1 notes first.
+    </p>
+  </introduction>
+
+  <page>
+    <exercise xml:id="hw-01-empty-subset" label="hw-01-empty-subset">
+      <title>The empty set</title>
+      <statement correct="yes">
+        <p>
+          The empty set is a subset of every set.
+        </p>
+      </statement>
+      <feedback>
+        <p>
+          There is no element of <m>\emptyset</m> that fails to be in the other set, so the condition holds vacuously.
+        </p>
+      </feedback>
+    </exercise>
+
+    <exercise xml:id="hw-01-union-size" label="hw-01-union-size">
+      <title>Size of a union</title>
+      <statement>
+        <p>
+          Let <m>A = \{1, 2, 3\}</m> and <m>B = \{3, 4\}</m>.
+          How many elements are in <m>A \cup B</m>?
+        </p>
+      </statement>
+      <choices>
+        <choice>
+          <statement>
+            <p>3</p>
+          </statement>
+          <feedback>
+            <p>That is the size of <m>A</m> alone.</p>
+          </feedback>
+        </choice>
+        <choice correct="yes">
+          <statement>
+            <p>4</p>
+          </statement>
+          <feedback>
+            <p>Correct: <m>A \cup B = \{1, 2, 3, 4\}</m>.</p>
+          </feedback>
+        </choice>
+        <choice>
+          <statement>
+            <p>5</p>
+          </statement>
+          <feedback>
+            <p>The element 3 is in both sets, but it is only counted once.</p>
+          </feedback>
+        </choice>
+      </choices>
+    </exercise>
+
+    <exercise xml:id="hw-01-integers" label="hw-01-integers">
+      <title>Kinds of numbers</title>
+      <statement>
+        <p>
+          Select every number that is an element of <m>\Z</m>.
+        </p>
+      </statement>
+      <choices randomize="yes">
+        <choice correct="yes">
+          <statement>
+            <p><m>-7</m></p>
+          </statement>
+          <feedback>
+            <p>Negative whole numbers are integers.</p>
+          </feedback>
+        </choice>
+        <choice correct="yes">
+          <statement>
+            <p><m>0</m></p>
+          </statement>
+          <feedback>
+            <p>Zero is an integer.</p>
+          </feedback>
+        </choice>
+        <choice>
+          <statement>
+            <p><m>\frac{1}{2}</m></p>
+          </statement>
+          <feedback>
+            <p>This is rational, but not an integer.</p>
+          </feedback>
+        </choice>
+        <choice>
+          <statement>
+            <p><m>\sqrt{2}</m></p>
+          </statement>
+          <feedback>
+            <p>This is not even rational.</p>
+          </feedback>
+        </choice>
+      </choices>
+    </exercise>
+  </page>
+
+  <page>
+    <exercise xml:id="hw-01-power-set" label="hw-01-power-set">
+      <title>Counting subsets</title>
+      <statement>
+        <p>
+          How many subsets does the set <m>\{a, b, c\}</m> have?
+        </p>
+        <p>
+          <fillin width="5" answer="8"/>
+        </p>
+      </statement>
+      <evaluation>
+        <evaluate>
+          <test correct="yes">
+            <numcmp use-answer="yes"/>
+            <feedback>
+              <p>Correct: each of the three elements is either in or out, so there are <m>2^3</m> subsets.</p>
+            </feedback>
+          </test>
+          <test>
+            <numcmp value="7"/>
+            <feedback>
+              <p>Did you forget the empty set, or the set itself?</p>
+            </feedback>
+          </test>
+          <test>
+            <numcmp value="3"/>
+            <feedback>
+              <p>That is the number of elements, not the number of subsets.</p>
+            </feedback>
+          </test>
+        </evaluate>
+      </evaluation>
+    </exercise>
+
+    <exercise xml:id="hw-01-explain" label="hw-01-explain" workspace="1.5in">
+      <title>Explain</title>
+      <statement>
+        <p>
+          In your own words, explain why a set with <m>n</m> elements has <m>2^n</m> subsets.
+        </p>
+      </statement>
+      <response/>
+    </exercise>
+  </page>
+</worksheet>

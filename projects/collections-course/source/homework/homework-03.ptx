@@ -1,0 +1,167 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- Homework 3.  Exercise types: sorting into categories, a text     -->
+<!-- fill-in, and an exercise broken into tasks, some interactive and  -->
+<!-- one not.  It also refers back to an exercise on Homework 1, and   -->
+<!-- has a numbered table.                                             -->
+<worksheet xml:id="hw-03">
+  <title>Homework 3: Counting</title>
+  <introduction>
+    <p>
+      <alert>Instructions:</alert> Complete all the exercises below and submit your work by the due date.
+      The count in <xref ref="hw-01-power-set"/> will be useful again here.
+    </p>
+  </introduction>
+
+  <page>
+    <table xml:id="table-factorials">
+      <title>Small factorials</title>
+      <tabular halign="center">
+        <row bottom="minor">
+          <cell><m>n</m></cell>
+          <cell>1</cell>
+          <cell>2</cell>
+          <cell>3</cell>
+          <cell>4</cell>
+          <cell>5</cell>
+        </row>
+        <row>
+          <cell><m>n!</m></cell>
+          <cell>1</cell>
+          <cell>2</cell>
+          <cell>6</cell>
+          <cell>24</cell>
+          <cell>120</cell>
+        </row>
+      </tabular>
+    </table>
+
+    <exercise xml:id="hw-03-order-matters" label="hw-03-order-matters">
+      <title>Does order matter?</title>
+      <statement>
+        <p>
+          Sort each counting question by whether the order of the choices matters.
+        </p>
+      </statement>
+      <feedback>
+        <p>
+          Ask whether rearranging the same choices gives a different outcome.
+        </p>
+      </feedback>
+      <cardsort>
+        <match>
+          <response>Order matters</response>
+          <premise order="3">Ways to award gold, silver and bronze among 8 runners</premise>
+          <premise order="1">Four-digit codes with no repeated digit</premise>
+        </match>
+        <match>
+          <response>Order does not matter</response>
+          <premise order="2">Ways to pick 3 toppings from 10</premise>
+          <premise order="4">Five-card hands from a standard deck</premise>
+        </match>
+      </cardsort>
+    </exercise>
+
+    <exercise xml:id="hw-03-name" label="hw-03-name">
+      <title>Vocabulary</title>
+      <statement>
+        <p>
+          An arrangement of objects in which the order matters is called a <fillin width="12" answer="permutation"/>.
+        </p>
+      </statement>
+      <evaluation>
+        <evaluate>
+          <test correct="yes">
+            <strcmp use-answer="yes" case="insensitive"/>
+            <feedback>
+              <p>Correct.</p>
+            </feedback>
+          </test>
+          <test>
+            <strcmp case="insensitive">combination</strcmp>
+            <feedback>
+              <p>For a combination, the order does not matter.</p>
+            </feedback>
+          </test>
+        </evaluate>
+      </evaluation>
+    </exercise>
+  </page>
+
+  <page>
+    <exercise xml:id="hw-03-committee" label="hw-03-committee">
+      <title>Committees</title>
+      <introduction>
+        <p>
+          A club has 5 members. Use <xref ref="table-factorials"/> as needed.
+        </p>
+      </introduction>
+      <task xml:id="hw-03-committee-officers" label="hw-03-committee-officers">
+        <statement>
+          <p>
+            In how many ways can the club choose a president and then a treasurer, if no one holds both jobs?
+          </p>
+          <p>
+            <fillin width="5" answer="20"/>
+          </p>
+        </statement>
+        <evaluation>
+          <evaluate>
+            <test correct="yes">
+              <numcmp use-answer="yes"/>
+              <feedback>
+                <p>Correct: 5 choices for president, then 4 for treasurer.</p>
+              </feedback>
+            </test>
+            <test>
+              <numcmp value="25"/>
+              <feedback>
+                <p>The president cannot also be the treasurer.</p>
+              </feedback>
+            </test>
+          </evaluate>
+        </evaluation>
+      </task>
+      <task xml:id="hw-03-committee-pair" label="hw-03-committee-pair">
+        <statement>
+          <p>
+            In how many ways can the club choose a committee of 2 members?
+          </p>
+        </statement>
+        <choices>
+          <choice>
+            <statement>
+              <p>20</p>
+            </statement>
+            <feedback>
+              <p>That counts each committee twice, once for each order.</p>
+            </feedback>
+          </choice>
+          <choice correct="yes">
+            <statement>
+              <p>10</p>
+            </statement>
+            <feedback>
+              <p>Correct: <m>\binom{5}{2} = 10</m>.</p>
+            </feedback>
+          </choice>
+          <choice>
+            <statement>
+              <p>32</p>
+            </statement>
+            <feedback>
+              <p>That is the number of all subsets of the club.</p>
+            </feedback>
+          </choice>
+        </choices>
+      </task>
+      <task xml:id="hw-03-committee-why" label="hw-03-committee-why" workspace="1in">
+        <statement>
+          <p>
+            Explain why the answers to the first two parts differ by a factor of 2.
+          </p>
+        </statement>
+      </task>
+    </exercise>
+  </page>
+</worksheet>

@@ -1,0 +1,136 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- Homework 2.  Exercise types: Parsons (a proof to put in order),  -->
+<!-- matching, a fill-in with two blanks, and clickable areas.         -->
+<worksheet xml:id="hw-02">
+  <title>Homework 2: Divisibility</title>
+  <introduction>
+    <p>
+      <alert>Instructions:</alert> Complete all the exercises below and submit your work by the due date.
+    </p>
+  </introduction>
+
+  <page>
+    <exercise xml:id="hw-02-even-sum" label="hw-02-even-sum" adaptive="yes" language="natural">
+      <title>A proof to assemble</title>
+      <statement>
+        <p>
+          Put the statements in order to prove that the sum of two even integers is even.
+          One statement does not belong.
+        </p>
+      </statement>
+      <blocks>
+        <block order="3">
+          <p>Suppose <m>a</m> and <m>b</m> are even integers.</p>
+        </block>
+        <block order="1">
+          <p>Then <m>a = 2k</m> and <m>b = 2m</m> for some integers <m>k</m> and <m>m</m>.</p>
+        </block>
+        <block order="5">
+          <p>So <m>a + b = 2k + 2m = 2(k + m)</m>.</p>
+        </block>
+        <block order="2">
+          <p>Since <m>k + m</m> is an integer, <m>a + b</m> is even.</p>
+        </block>
+        <block order="4" correct="no">
+          <p>Then <m>a = 2k + 1</m> for some integer <m>k</m>.</p>
+        </block>
+      </blocks>
+    </exercise>
+
+    <exercise xml:id="hw-02-gcd-match" label="hw-02-gcd-match">
+      <title>Greatest common divisors</title>
+      <statement>
+        <p>
+          Match each pair of numbers with its greatest common divisor.
+        </p>
+      </statement>
+      <feedback>
+        <p>
+          List the divisors of each number and look for the largest one they share.
+        </p>
+      </feedback>
+      <cardsort>
+        <match>
+          <premise order="2">12 and 18</premise>
+          <response>6</response>
+        </match>
+        <match>
+          <premise order="4">14 and 35</premise>
+          <response>7</response>
+        </match>
+        <match>
+          <premise order="1">9 and 16</premise>
+          <response>1</response>
+        </match>
+        <match>
+          <premise order="3">20 and 30</premise>
+          <response>10</response>
+        </match>
+      </cardsort>
+    </exercise>
+  </page>
+
+  <page>
+    <exercise xml:id="hw-02-division" label="hw-02-division">
+      <title>The division algorithm</title>
+      <statement>
+        <p>
+          Write <m>17 = 5q + r</m> with <m>0 \le r \lt 5</m>.
+        </p>
+        <p>
+          <m>q = </m> <fillin width="4" answer="3"/> and <m>r = </m> <fillin width="4" answer="2"/>
+        </p>
+      </statement>
+      <evaluation>
+        <evaluate>
+          <test correct="yes">
+            <numcmp use-answer="yes"/>
+            <feedback>
+              <p>Correct quotient.</p>
+            </feedback>
+          </test>
+          <test>
+            <numcmp value="2"/>
+            <feedback>
+              <p>That is the remainder.</p>
+            </feedback>
+          </test>
+        </evaluate>
+        <evaluate>
+          <test correct="yes">
+            <numcmp use-answer="yes"/>
+            <feedback>
+              <p>Correct remainder.</p>
+            </feedback>
+          </test>
+          <test>
+            <numcmp min="5" max="17"/>
+            <feedback>
+              <p>The remainder must be less than 5.</p>
+            </feedback>
+          </test>
+        </evaluate>
+      </evaluation>
+    </exercise>
+
+    <exercise xml:id="hw-02-primes" label="hw-02-primes">
+      <title>Find the primes</title>
+      <statement>
+        <p>
+          Click on (or circle) every prime number in the list.
+        </p>
+      </statement>
+      <areas>
+        <p>
+          <area correct="no">1</area>, <area>2</area>, <area correct="no">9</area>, <area>11</area>, <area correct="no">15</area>, <area>17</area>, <area correct="no">21</area>, <area>23</area>
+        </p>
+      </areas>
+      <feedback>
+        <p>
+          Remember that 1 is not prime.
+        </p>
+      </feedback>
+    </exercise>
+  </page>
+</worksheet>
