@@ -1,0 +1,19 @@
+#!/usr/bin/env bash
+# Rebuild pretext-tools against the local core XSL and the local core/CLI schemas.
+# This changes generated files that pretext-tools tracks in git. Do not commit
+# them unless the core and CLI changes they come from have been merged.
+set -euo pipefail
+ROOT="$(cd "$(dirname "$(readlink -f "$0")")/../../.." && pwd)"
+cd "$ROOT/pretext-tools"
+
+if ! grep -q PRETEXT_LOCAL_ROOT scripts/getSchemas.js; then
+  echo "scripts/getSchemas.js cannot read local schemas on this branch." >&2
+  echo "It needs support for the PRETEXT_LOCAL_ROOT environment variable." >&2
+  exit 1
+fi
+
+# Every step needs this: the build itself refreshes pretext-dev.rng.
+export PRETEXT_LOCAL_ROOT="$ROOT"
+npm run refresh-xsl -w @pretextbook/pretext-html -- --local "$ROOT/pretext"
+npm run refresh:schemas
+npm run build

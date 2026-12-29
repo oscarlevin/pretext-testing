@@ -1,0 +1,5 @@
+#!/usr/bin/env bash
+# The development CLI, from any folder: pretext-dev build sa-web
+# (The image sets VIRTUAL_ENV for the released CLI, which uv would warn about.)
+unset VIRTUAL_ENV
+exec uv run --project "$(dirname "$(readlink -f "$0")")/../../../pretext-cli" pretext "$@"

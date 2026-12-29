@@ -1,0 +1,47 @@
+{
+  // One codespace for core, the CLI, pretext-tools and this repository. The other
+  // three are cloned next to this one, in /workspaces, by post-create.sh.
+  "name": "PreTeXt development",
+  "build": { "dockerfile": "Dockerfile" },
+  "features": {
+    "ghcr.io/anthropics/devcontainer-features/claude-code:1.0": {}
+  },
+
+  "containerEnv": {
+    // Only /workspaces survives a rebuild, so Claude's login and history go there.
+    "CLAUDE_CONFIG_DIR": "/workspaces/.claude-config",
+    // Keeps claude.ai connectors (mail, calendar, files) out of this codespace.
+    "ENABLE_CLAUDEAI_MCP_SERVERS": "false"
+  },
+  "remoteEnv": {
+    "PATH": "${containerEnv:PATH}:/workspaces/pretext-testing/.devcontainer/bin"
+  },
+
+  "postCreateCommand": "bash .devcontainer/post-create.sh",
+
+  "customizations": {
+    "codespaces": {
+      // Push access for the codespace's own token. GitHub allows this only for
+      // repositories with the same owner as this one. For the PreTeXtBook
+      // repositories, see "Developing in a codespace" in the README.
+      "repositories": {
+        "oscarlevin/pretext": {
+          "permissions": { "contents": "write", "pull_requests": "write" }
+        }
+      }
+    },
+    "vscode": {
+      "extensions": [
+        "ms-python.python",
+        "ms-python.black-formatter",
+        "ms-python.flake8",
+        "oscarlevin.pretext-tools"
+      ],
+      "settings": {
+        // The extension, including one launched with F5, uses the development CLI.
+        "pretext-tools.pythonPath": "/workspaces/pretext-cli/.venv/bin/python",
+        "pretext-tools.installPretext": false
+      }
+    }
+  }
+}

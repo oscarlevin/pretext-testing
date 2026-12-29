@@ -1,0 +1,28 @@
+#!/usr/bin/env bash
+# Show which copy of core the CLI is using, and which repositories can be pushed to.
+set -uo pipefail
+ROOT="$(cd "$(dirname "$(readlink -f "$0")")/../../.." && pwd)"
+fail=0
+cd "$ROOT/pretext-cli" || exit 1
+if out=$(uv run python - "$ROOT/pretext" 2>&1 <<'PY'
+import sys
+from pathlib import Path
+from pretext import VERSION
+core = Path(sys.argv[1]).resolve()
+static = Path.home() / ".ptx" / VERSION / "core"
+lib = Path("pretext/core/pretext.py")
+if static.resolve() != core:
+    sys.exit(f"XSL/CSS/JS for CLI {VERSION} come from {static.resolve()}")
+if lib.resolve() != core / "pretext" / "lib" / "pretext.py":
+    sys.exit(f"core Python comes from {lib.resolve()}")
+PY
+); then echo "ok    the CLI uses the local core"
+else echo "FAIL  the CLI is not fully linked to core (run ptx-link-core): $out"; fail=1; fi
+
+for repo in pretext-testing pretext pretext-cli pretext-tools; do
+  # A dry run contacts GitHub and checks access without sending anything.
+  if GIT_TERMINAL_PROMPT=0 git -C "$ROOT/$repo" push --dry-run origin HEAD:refs/heads/ptx-check-access >/dev/null 2>&1
+  then echo "ok    can push to $repo"
+  else echo "note  cannot push to $repo (see the pretext-testing README)"; fi
+done
+exit $fail

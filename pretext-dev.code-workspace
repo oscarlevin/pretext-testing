@@ -1,0 +1,8 @@
+{
+  "folders": [
+    { "path": "../pretext" },
+    { "path": "../pretext-cli" },
+    { "path": "../pretext-tools" },
+    { "path": "." }
+  ]
+}
