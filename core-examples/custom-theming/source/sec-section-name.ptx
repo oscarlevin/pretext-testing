@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!--********************************************************************
+Copyright (C) 2025-2026  Robert A. Beezer
+
+This file is part of PreTeXt.
+
+PreTeXt is free software: you can redistribute it and/or modify
+it under the terms of the GNU General Public License as published by
+the Free Software Foundation, either version 2 or version 3 of the
+License (at your option).
+
+PreTeXt is distributed in the hope that it will be useful,
+but WITHOUT ANY WARRANTY; without even the implied warranty of
+MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+GNU General Public License for more details.
+
+You should have received a copy of the GNU General Public License
+along with PreTeXt.  If not, see <http://www.gnu.org/licenses/>.
+*****************************************************************-->
+<section xml:id="sec-section-name" xmlns:xi="http://www.w3.org/2001/XInclude">
+    <title>Section Title</title>
+
+    <activity><p>Here is an activity.</p></activity>
+
+    <project><p>Here is a project.</p></project>
+
+    <p> Text of section. </p>
+
+    <convention><p>Here is a note.</p></convention>
+
+    <warning><p>Here is a warning.</p></warning>
+
+    <observation><p>Here is an observation that was renamed into a <q>danger</q>.</p></observation>
+</section>

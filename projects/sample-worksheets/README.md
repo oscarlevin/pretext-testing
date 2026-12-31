@@ -3,7 +3,7 @@
 The printout sections of the sample article, and nothing else: the
 `worksheets`, `handouts`, `standalone project printouts`, and
 `worksheet solutions testing` sections, lifted verbatim from
-`../sample-article/sample-article.xml`.
+`../../core-examples/sample-article/sample-article.xml`.
 
 It exists because printout page breaks are slow to iterate on. The sample
 article is ~300 PDF pages and several minutes a build; this is 52 pages and
