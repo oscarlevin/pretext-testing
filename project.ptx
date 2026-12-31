@@ -1,59 +1,119 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<project ptx-version="2" output-dir="test-output" source="projects" publication=".">
+<project ptx-version="2" output-dir="test-output" source="." publication=".">
+    <!-- Sources in  core-examples  are copies of examples from PreTeXt core,   -->
+    <!-- replaced by  scripts/fetch_projects.py.  Sources in  projects  belong  -->
+    <!-- to this repository.                                                    -->
     <targets>
-      <target name="sa-web" format="html" source="sample-article/sample-article.xml" publication="projects/sample-article/publication.xml" deploy="yes" />
+      <target name="sa-web" format="html" source="core-examples/sample-article/sample-article.xml" publication="core-examples/sample-article/publication.xml" deploy="yes" />
 
-      <target name="sra-web" format="html" source="sample-research-article/sample-article.xml" publication="projects/sample-research-article/publication.xml" deploy="yes" />
-      <target name="sa-tex" format="latex" source="sample-article/sample-article.xml" publication="projects/sample-article/publication.xml" deploy="yes"/>
-      <target name="sa-pdf" format="pdf" source="sample-article/sample-article.xml" publication="projects/sample-article/publication.xml" deploy="yes"/>
+      <target name="sra-web" format="html" source="projects/sample-research-article/sample-article.xml" publication="projects/sample-research-article/publication.xml" deploy="yes" />
+      <target name="sa-tex" format="latex" source="core-examples/sample-article/sample-article.xml" publication="core-examples/sample-article/publication.xml" deploy="yes"/>
+      <target name="sa-pdf" format="pdf" source="core-examples/sample-article/sample-article.xml" publication="core-examples/sample-article/publication.xml" deploy="yes"/>
 
       <!-- Just the printout sections of the sample article: worksheets,    -->
       <!-- handouts, and project-like blocks with writing space, so that     -->
       <!-- printout page breaks can be worked on without rebuilding the      -->
       <!-- whole article each time.                                          -->
-      <target name="sw-web" format="html" source="sample-worksheets/sample-worksheets.ptx" publication="projects/sample-worksheets/publication.xml" deploy="yes"/>
-      <target name="sw-pdf" format="pdf" source="sample-worksheets/sample-worksheets.ptx" publication="projects/sample-worksheets/publication.xml" latex-source="yes" deploy="yes"/>
+      <target name="sw-web" format="html" source="projects/sample-worksheets/sample-worksheets.ptx" publication="projects/sample-worksheets/publication.xml" deploy="yes"/>
+      <target name="sw-pdf" format="pdf" source="projects/sample-worksheets/sample-worksheets.ptx" publication="projects/sample-worksheets/publication.xml" latex-source="yes" deploy="yes"/>
 
       <!-- A shorter version of the sample article, possibly closer to a research article -->
-      <target name="sra-pdf" format="pdf" source="sample-research-article/sample-article.xml" publication="projects/sample-research-article/publication.xml" latex-source="yes" deploy="yes"/>
+      <target name="sra-pdf" format="pdf" source="projects/sample-research-article/sample-article.xml" publication="projects/sample-research-article/publication.xml" latex-source="yes" deploy="yes"/>
 
-      <target name="sa-epub" format="epub" source="sample-article/sample-article.xml" publication="projects/sample-article/publication.xml" deploy="yes"/>
-      <target name="sb-web" format="html" source="sample-book/sample-book.xml" publication="projects/sample-book/publication-noparts.xml" deploy="yes"/>
-      <target name="sb-tex" format="latex" source="sample-book/sample-book.xml" publication="projects/sample-book/publication-noparts.xml" deploy="yes"/>
-      <target name="scorm" format="html" source="scorm-sample/main.xml" publication="projects/scorm-sample/publication.xml" compression="scorm" />
+      <target name="sa-epub" format="epub" source="core-examples/sample-article/sample-article.xml" publication="core-examples/sample-article/publication.xml" deploy="yes"/>
+      <target name="sb-web" format="html" source="core-examples/sample-book/sample-book.xml" publication="core-examples/sample-book/publication-noparts.xml" deploy="yes"/>
+      <target name="sb-tex" format="latex" source="core-examples/sample-book/sample-book.xml" publication="core-examples/sample-book/publication-noparts.xml" deploy="yes"/>
+      <target name="scorm" format="html" source="projects/scorm-sample/main.xml" publication="projects/scorm-sample/publication.xml" compression="scorm" />
 
       <!-- Read-aloud (text-to-speech) demo article, plus opt-out variant -->
-      <target name="ra-demo" format="html" source="read-aloud-demo/main.ptx" publication="projects/read-aloud-demo/publication.xml" deploy="yes"/>
-      <target name="ra-demo-off" format="html" source="read-aloud-demo/main.ptx" publication="projects/read-aloud-demo/publication-off.xml"/>
+      <target name="ra-demo" format="html" source="projects/read-aloud-demo/main.ptx" publication="projects/read-aloud-demo/publication.xml" deploy="yes"/>
+      <target name="ra-demo-off" format="html" source="projects/read-aloud-demo/main.ptx" publication="projects/read-aloud-demo/publication-off.xml"/>
 
-      <target name="sa-portable" format="html" source="sample-article/sample-article.xml" publication="publisher-files/sample-article/publication-portable.xml" deploy="yes"/>
-      <target name="sa-theme" format="html" source="sample-research-article/sample-article.xml" publication="publisher-files/sample-article/publication-theme.xml" deploy="yes"/>
+      <target name="sa-portable" format="html" source="core-examples/sample-article/sample-article.xml" publication="publisher-files/sample-article/publication-portable.xml" deploy="yes"/>
+      <target name="sa-theme" format="html" source="projects/sample-research-article/sample-article.xml" publication="publisher-files/sample-article/publication-theme.xml" deploy="yes"/>
 
       <!-- Slide show testing -->
 
-      <target name="slides-web" format="revealjs" source="sample-slideshow/sample-slideshow.xml" publication="projects/sample-slideshow/publication.xml" deploy="yes"/>
+      <target name="slides-web" format="revealjs" source="core-examples/sample-slideshow/sample-slideshow.xml" publication="core-examples/sample-slideshow/publication.xml" deploy="yes"/>
 
-      <target name="demo-portable" format="html" source="demo-template/source/main.ptx" publication="projects/demo-template/publication/publication.ptx" deploy="yes"/>
+      <target name="demo-portable" format="html" source="projects/demo-template/source/main.ptx" publication="projects/demo-template/publication/publication.ptx" deploy="yes"/>
 
 
       <!-- Webwork testing -->
 
-      <target name="ww-web" format="html" source="webwork/sample-chapter/sample-chapter.ptx" publication="projects/webwork/sample-chapter/publisher/publication.xml" deploy="yes"/>
-      <target name="ww-tex" format="latex" source="webwork/sample-chapter/sample-chapter.ptx" publication="projects/webwork/sample-chapter/publisher/publication.xml" deploy="yes"/>
-      <target name="ww-pdf" format="pdf" source="webwork/sample-chapter/sample-chapter.ptx" publication="projects/webwork/sample-chapter/publisher/publication.xml" deploy="yes"/>
-      <target name="ww-min-web" format="html" source="webwork/minimal/mini.ptx" publication="projects/webwork/minimal/publication.xml" deploy="yes"/>
+      <target name="ww-web" format="html" source="core-examples/webwork/sample-chapter/sample-chapter.ptx" publication="core-examples/webwork/sample-chapter/publisher/publication.xml" deploy="yes"/>
+      <target name="ww-tex" format="latex" source="core-examples/webwork/sample-chapter/sample-chapter.ptx" publication="core-examples/webwork/sample-chapter/publisher/publication.xml" deploy="yes"/>
+      <target name="ww-pdf" format="pdf" source="core-examples/webwork/sample-chapter/sample-chapter.ptx" publication="core-examples/webwork/sample-chapter/publisher/publication.xml" deploy="yes"/>
+      <target name="ww-min-web" format="html" source="core-examples/webwork/minimal/mini.xml" publication="core-examples/webwork/minimal/publication.xml" deploy="yes"/>
 
       <!-- Braille testing -->
-      <target name="braille" format="braille" source="braille/braille-test.xml" publication="projects/braille/publication.xml" deploy="yes"/>
+      <target name="braille" format="braille" source="core-examples/braille/braille-test.xml" publication="core-examples/braille/publication.xml" deploy="yes"/>
 
       <!-- Journal testing -->
-      <target name="sa-ams" format="latex" source="sample-article/sample-article.xml" publication="publisher-files/sample-article/publication-ams.xml" deploy="yes"/>
-      <target name="sa-ams-pdf" format="pdf" source="sample-article/sample-article.xml" publication="publisher-files/sample-article/publication-ams.xml" deploy="yes"/>
-      <target name="sa-trans" format="pdf" source="sample-article/sample-article.xml" publication="publisher-files/sample-article/publication-trans.xml" deploy="yes"/>
-      <target name="sa-sn" format="latex" source="sample-article/sample-article.xml" publication="publisher-files/sample-article/publication-sn.xml" deploy="yes"/>
-      <target name="sa-elsv" format="pdf" source="sample-article/sample-article.xml" publication="publisher-files/sample-article/publication-elsv.xml" deploy="yes"/>
-      <target name="sa-ejc" format="pdf" source="sample-article/sample-article.xml" publication="publisher-files/sample-article/publication-ejc.xml" deploy="yes"/>
-      <target name="sa-tf" format="pdf" source="sample-article/sample-article.xml" publication="publisher-files/sample-article/publication-tf.xml" deploy="yes"/>
+      <target name="sa-ams" format="latex" source="core-examples/sample-article/sample-article.xml" publication="publisher-files/sample-article/publication-ams.xml" deploy="yes"/>
+      <target name="sa-ams-pdf" format="pdf" source="core-examples/sample-article/sample-article.xml" publication="publisher-files/sample-article/publication-ams.xml" deploy="yes"/>
+      <target name="sa-trans" format="pdf" source="core-examples/sample-article/sample-article.xml" publication="publisher-files/sample-article/publication-trans.xml" deploy="yes"/>
+      <target name="sa-sn" format="latex" source="core-examples/sample-article/sample-article.xml" publication="publisher-files/sample-article/publication-sn.xml" deploy="yes"/>
+      <target name="sa-elsv" format="pdf" source="core-examples/sample-article/sample-article.xml" publication="publisher-files/sample-article/publication-elsv.xml" deploy="yes"/>
+      <target name="sa-ejc" format="pdf" source="core-examples/sample-article/sample-article.xml" publication="publisher-files/sample-article/publication-ejc.xml" deploy="yes"/>
+      <target name="sa-tf" format="pdf" source="core-examples/sample-article/sample-article.xml" publication="publisher-files/sample-article/publication-tf.xml" deploy="yes"/>
+
+      <!-- Small examples -->
+      <target name="hello-web" format="html" source="core-examples/hello-world/hello-world.xml" publication="core-examples/hello-world/publication.xml" deploy="yes"/>
+      <target name="hello-pdf" format="pdf" source="core-examples/hello-world/hello-world.xml" publication="core-examples/hello-world/publication.xml" deploy="yes"/>
+
+      <!-- Showcase of features and authoring practices -->
+      <target name="showcase-web" format="html" source="core-examples/showcase/source/pretext-showcase.ptx" publication="core-examples/showcase/publisher/publication.xml" deploy="yes"/>
+      <target name="showcase-pdf" format="pdf" source="core-examples/showcase/source/pretext-showcase.ptx" publication="core-examples/showcase/publisher/publication.xml" deploy="yes"/>
+
+      <!-- A course, for students and for an instructor.  Until this example is   -->
+      <!-- in core's master branch, a full run of  scripts/fetch_projects.py      -->
+      <!-- removes it; see EXAMPLES there.                                        -->
+      <target name="course-web" format="html" source="core-examples/sample-course/sample-course.xml" publication="core-examples/sample-course/publication.xml" deploy="yes"/>
+      <target name="course-pdf" format="pdf" source="core-examples/sample-course/sample-course.xml" publication="core-examples/sample-course/publication.xml" deploy="yes"/>
+      <target name="course-epub" format="epub" source="core-examples/sample-course/sample-course.xml" publication="core-examples/sample-course/publication.xml" deploy="yes"/>
+      <target name="course-instructor-web" format="html" source="core-examples/sample-course/sample-course.xml" publication="core-examples/sample-course/publication-instructor.xml" deploy="yes"/>
+      <target name="course-instructor-pdf" format="pdf" source="core-examples/sample-course/sample-course.xml" publication="core-examples/sample-course/publication-instructor.xml" deploy="yes"/>
+
+      <!-- Every numbered family, in every scope that affects a number -->
+      <target name="numbering-web" format="html" source="core-examples/numbering/main.ptx" publication="core-examples/numbering/publication.xml" deploy="yes"/>
+      <target name="numbering-tex" format="latex" source="core-examples/numbering/main.ptx" publication="core-examples/numbering/publication.xml" deploy="yes"/>
+
+      <!-- Collections of worksheets, as an article and as a book -->
+      <target name="workbook-article-web" format="html" source="core-examples/workbook/workbook-article.xml" publication="core-examples/workbook/workbook-article-publication.xml" deploy="yes"/>
+      <target name="workbook-article-pdf" format="pdf" source="core-examples/workbook/workbook-article.xml" publication="core-examples/workbook/workbook-article-publication.xml" deploy="yes"/>
+      <target name="workbook-book-web" format="html" source="core-examples/workbook/workbook-book.xml" publication="core-examples/workbook/workbook-book-publication.xml" deploy="yes"/>
+      <target name="workbook-book-pdf" format="pdf" source="core-examples/workbook/workbook-book.xml" publication="core-examples/workbook/workbook-book-publication.xml" deploy="yes"/>
+
+      <!-- EPUB, and PDF through XSL-FO -->
+      <target name="epub-sampler" format="epub" source="core-examples/epub/epub-sampler.xml" publication="core-examples/epub/publication.xml" deploy="yes"/>
+      <target name="fo-pdf" format="pdf" source="core-examples/pdf-fo-development/pdf-fo-development.xml" publication="core-examples/pdf-fo-development/publication.xml" method="fo" deploy="yes"/>
+
+      <!-- STACK testing: generating these needs the public STACK API server -->
+      <target name="stack-web" format="html" source="core-examples/stack/features/source/main.ptx" publication="core-examples/stack/features/publication/publication.ptx" deploy="yes"/>
+      <target name="stack-min-web" format="html" source="core-examples/stack/minimal/source/main.ptx" publication="core-examples/stack/minimal/publication/publication.ptx" deploy="yes"/>
+
+      <!-- CSS testing: the targets of the custom-theming example -->
+      <target name="theming-web" format="html" source="core-examples/custom-theming/source/main.ptx" publication="core-examples/custom-theming/publication/publication.ptx" deploy="yes"/>
+      <target name="theming-colors" format="html" source="core-examples/custom-theming/source/main.ptx" publication="core-examples/custom-theming/publication/publication-custom-colors.ptx" deploy="yes"/>
+      <target name="theming-css" format="html" source="core-examples/custom-theming/source/main.ptx" publication="core-examples/custom-theming/publication/publication.ptx" deploy="yes">
+        <stringparams html.css.extra="external/css/my-styles.css external/css/more-styles.css"/>
+      </target>
+      <target name="theming-salem" format="html" source="core-examples/custom-theming/source/main.ptx" publication="core-examples/custom-theming/publication/publication-salem.ptx" deploy="yes"/>
+      <target name="theming-salem-css" format="html" source="core-examples/custom-theming/source/main.ptx" publication="core-examples/custom-theming/publication/publication-salem.ptx" deploy="yes">
+        <stringparams html.css.extra="external/css/salem-color-vars.css"/>
+      </target>
+      <target name="theming-custom" format="html" source="core-examples/custom-theming/source/main.ptx" publication="core-examples/custom-theming/publication/publication-custom-theme.ptx" deploy="yes"/>
+
+      <!-- Core's sample research article, with a publication file per journal.  -->
+      <!-- The  sra-*  targets build the longer article in  projects  instead.   -->
+      <target name="research-web" format="html" source="core-examples/sample-research-article/sample-research-article.xml" publication="core-examples/sample-research-article/publication.xml" deploy="yes"/>
+      <target name="research-ams" format="pdf" source="core-examples/sample-research-article/sample-research-article.xml" publication="core-examples/sample-research-article/publication-ams.xml" latex-source="yes" deploy="yes"/>
+      <target name="research-pams" format="pdf" source="core-examples/sample-research-article/sample-research-article.xml" publication="core-examples/sample-research-article/publication-proc-amer-math-soc.xml" latex-source="yes" deploy="yes"/>
+      <target name="research-ejc" format="pdf" source="core-examples/sample-research-article/sample-research-article.xml" publication="core-examples/sample-research-article/publication-electron-j-combin.xml" latex-source="yes" deploy="yes"/>
+      <target name="research-elsv" format="pdf" source="core-examples/sample-research-article/sample-research-article.xml" publication="core-examples/sample-research-article/publication-elsevier.xml" latex-source="yes" deploy="yes"/>
+      <target name="research-sn" format="pdf" source="core-examples/sample-research-article/sample-research-article.xml" publication="core-examples/sample-research-article/publication-springer-nature.xml" latex-source="yes" deploy="yes"/>
+      <target name="research-tf" format="pdf" source="core-examples/sample-research-article/sample-research-article.xml" publication="core-examples/sample-research-article/publication-taylor-francis.xml" latex-source="yes" deploy="yes"/>
     </targets>
   </project>

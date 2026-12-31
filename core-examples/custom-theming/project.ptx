@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<!--********************************************************************
+Copyright (C) 2025-2026  Robert A. Beezer
+
+This file is part of PreTeXt.
+
+PreTeXt is free software: you can redistribute it and/or modify
+it under the terms of the GNU General Public License as published by
+the Free Software Foundation, either version 2 or version 3 of the
+License (at your option).
+
+PreTeXt is distributed in the hope that it will be useful,
+but WITHOUT ANY WARRANTY; without even the implied warranty of
+MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+GNU General Public License for more details.
+
+You should have received a copy of the GNU General Public License
+along with PreTeXt.  If not, see <http://www.gnu.org/licenses/>.
+*****************************************************************-->
+<project ptx-version="2">
+    <targets>
+        <!-- default web styling -->
+        <target name="web" format="html"/>
+
+        <!-- customized colors for a theme -->
+        <target name="web-custom-colors" format="html" publication="publication-custom-colors.ptx"/>
+
+        <!-- use custom css files -->
+        <target name="web-extra-css" format="html">
+            <!-- stringparams must be specified per build target                                  -->
+            <!-- html.css.extra can have multiple file names, space separated                     -->
+            <!-- css files should be placed in the assets/external folder so                      -->
+            <!-- are copied to the output directory on build.                                     -->
+            <!-- see: https://pretextbook.org/doc/guide/html/processing-directory-management.html -->
+            <stringparams html.css.extra="external/css/my-styles.css external/css/more-styles.css" />
+        </target>
+
+        <!-- use the salem theme with the leaves color palette -->
+        <target name="web-salem" format="html" publication="publication-salem.ptx"/>
+        
+        <!-- use the salem theme with the leaves color palette and custom css -->
+        <target name="web-salem-extra-css" format="html" publication="publication-salem.ptx">
+            <stringparams html.css.extra="external/css/salem-color-vars.css" />
+        </target>
+
+        <!-- use a custom theme -->
+        <target name="web-custom-theme" format="html" publication="publication-custom-theme.ptx"/>
+
+
+    </targets>
+</project>

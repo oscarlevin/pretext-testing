@@ -23,7 +23,8 @@ Run `ptx-check` when a change seems to have no effect. It reports which copy of 
 
 - `pretext-dev` runs the development CLI from any folder. A bare `pretext` is the released version from the container image and ignores local changes.
 - Build samples from `pretext-testing/`, for example `pretext-dev build sa-web`. Its `project.ptx` lists the targets. Start with a small one, such as `sw-web` (worksheets) or `demo-portable`, because `sa-*` and `sb-*` build the full sample article and book.
-- Output goes to `test-output/`, which Git ignores. `snapshots/` holds the accepted output to compare against: `diff -r snapshots/<target> test-output/<target>`.
+- `core-examples/` holds copies of core's examples. Never edit them: `scripts/fetch_projects.py` replaces the folder, and `--local ../pretext` copies from the local checkout instead of GitHub. An edit to `pretext/examples/` reaches these targets only after a `--local` run. Projects that belong to the repository are in `projects/`.
+- Output goes to `test-output/`, which Git ignores. `snapshots/` holds the accepted output to compare against: `diff -r snapshots/<target> test-output/<target>`. A target without a snapshot has nothing to compare against yet.
 - Run scripts that import `pretext` with `uv run --project /workspaces/pretext-cli python scripts/<name>.py`.
 - Test each repository you changed using the commands in its own instructions as well.
 - A plain `npm run build` in `pretext-tools/` downloads `pretext-dev.rng` from GitHub again, replacing the local version. Use `ptx-sync-tools` while testing unmerged schema changes.
